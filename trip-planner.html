@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Trip Planner — Travator</title>
+    <meta name="description"
+        content="Build your perfect travel itinerary in 3 simple steps with Travator's AI-powered Trip Planner." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="trip-planner.css" />
+</head>
+
+<body>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation"></nav>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="planner-hero">
+        <div class="planner-hero-bg"></div>
+        <div class="planner-hero-ov"></div>
+        <div class="planner-hero-content">
+            <h1 data-i18n="p3-hero-title">Trip Planner</h1>
+            <p data-i18n="p3-hero-sub">Build your perfect itinerary in 3 steps</p>
+        </div>
+    </section>
+
+    <!-- ░░ WIZARD ░░ -->
+    <div class="wizard-wrap">
+
+        <!-- Progress Bar -->
+        <div class="progress-bar" role="list" aria-label="Wizard steps">
+            <div class="prog-step" role="listitem">
+                <div class="prog-circle active" id="pc1">1</div>
+                <div class="prog-label active" id="pl1" data-i18n="p3-step1-label">Basics</div>
+            </div>
+            <div class="prog-line" id="line1"></div>
+            <div class="prog-step" role="listitem">
+                <div class="prog-circle" id="pc2">2</div>
+                <div class="prog-label" id="pl2" data-i18n="p3-step2-label">Interests</div>
+            </div>
+            <div class="prog-line" id="line2"></div>
+            <div class="prog-step" role="listitem">
+                <div class="prog-circle" id="pc3">3</div>
+                <div class="prog-label" id="pl3" data-i18n="p3-step3-label">Itinerary</div>
+            </div>
+        </div>
+
+        <!-- ── STEP 1: BASICS ── -->
+        <div class="wizard-step active glass-panel" id="step1">
+            <h2 class="step-title" data-i18n="p3-basics-title">Tell us about your trip</h2>
+
+            <div class="form-group" style="position:relative">
+                <label class="form-label" for="dest-input" data-i18n="p3-dest-label">Destination</label>
+                <input type="text" class="form-input" id="dest-input" autocomplete="off"
+                    data-i18n-placeholder="p3-dest-ph" placeholder="Where are you going?" />
+                <ul class="autocomplete-list" id="autocomplete-list" role="listbox"></ul>
+            </div>
+
+            <div class="form-group date-row">
+                <div>
+                    <label class="form-label" for="date-from" data-i18n="p3-date-from">From</label>
+                    <input type="date" class="form-input" id="date-from" />
+                </div>
+                <div>
+                    <label class="form-label" for="date-to" data-i18n="p3-date-to">To</label>
+                    <input type="date" class="form-input" id="date-to" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" data-i18n="p3-travelers">Travelers</label>
+                <div class="stepper">
+                    <button class="stepper-btn" id="dec-btn" aria-label="Decrease">−</button>
+                    <div class="stepper-val" id="traveler-count">2</div>
+                    <button class="stepper-btn" id="inc-btn" aria-label="Increase">+</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" data-i18n="p3-accom">Accommodation</label>
+                <div class="accom-grid">
+                    <div class="accom-card" data-accom="Budget" onclick="selectAccom(this)">
+                        <div class="accom-icon">🏕️</div>
+                        <div class="accom-name" data-i18n="p3-budget-stay">Budget</div>
+                        <div class="accom-price" data-i18n="p3-budget-price">~₹1,500/night</div>
+                    </div>
+                    <div class="accom-card selected" data-accom="Mid-range" onclick="selectAccom(this)">
+                        <div class="accom-icon">🏨</div>
+                        <div class="accom-name" data-i18n="p3-mid-stay">Mid-range</div>
+                        <div class="accom-price" data-i18n="p3-mid-price">~₹4,000/night</div>
+                    </div>
+                    <div class="accom-card" data-accom="Luxury" onclick="selectAccom(this)">
+                        <div class="accom-icon">🏰</div>
+                        <div class="accom-name" data-i18n="p3-luxury-stay">Luxury</div>
+                        <div class="accom-price" data-i18n="p3-luxury-price">~₹12,000/night</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="cta-btn" style="width:100%;justify-content:center;margin-top:8px" id="next1-btn"
+                data-i18n="p3-next">
+                Next Step →
+            </button>
+        </div>
+
+        <!-- ── STEP 2: INTERESTS ── -->
+        <div class="wizard-step glass-panel" id="step2">
+            <h2 class="step-title" data-i18n="p3-interests-title">What do you love?</h2>
+            <div class="interest-grid">
+                <div class="interest-card" data-int="Beach" onclick="toggleInterest(this)">
+                    <div class="check-badge">✓</div>
+                    <div class="interest-icon">🏖️</div>
+                    <div class="interest-name" data-i18n="p3-int-beach">Beach</div>
+                </div>
+                <div class="interest-card" data-int="Mountains" onclick="toggleInterest(this)">
+                    <div class="check-badge">✓</div>
+                    <div class="interest-icon">🏔️</div>
+                    <div class="interest-name" data-i18n="p3-int-mtn">Mountains</div>
+                </div>
+                <div class="interest-card" data-int="Culture" onclick="toggleInterest(this)">
+                    <div class="check-badge">✓</div>
+                    <div class="interest-icon">🎭</div>
+                    <div class="interest-name" data-i18n="p3-int-culture">Culture</div>
+                </div>
+                <div class="interest-card" data-int="Food" onclick="toggleInterest(this)">
+                    <div class="check-badge">✓</div>
+                    <div class="interest-icon">🍜</div>
+                    <div class="interest-name" data-i18n="p3-int-food">Food</div>
+                </div>
+                <div class="interest-card" data-int="Shopping" onclick="toggleInterest(this)">
+                    <div class="check-badge">✓</div>
+                    <div class="interest-icon">🛍️</div>
+                    <div class="interest-name" data-i18n="p3-int-shop">Shopping</div>
+                </div>
+                <div class="interest-card" data-int="Wildlife" onclick="toggleInterest(this)">
+                    <div class="check-badge">✓</div>
+                    <div class="interest-icon">🦁</div>
+                    <div class="interest-name" data-i18n="p3-int-wild">Wildlife</div>
+                </div>
+            </div>
+            <div class="step2-actions">
+                <button class="ghost-btn" onclick="goStep(1)" data-i18n="p3-back">← Back</button>
+                <button class="cta-btn" style="flex:1;justify-content:center" onclick="generateItinerary()"
+                    data-i18n="p3-generate">
+                    Generate Itinerary →
+                </button>
+            </div>
+        </div>
+
+        <!-- ── STEP 3: ITINERARY ── -->
+        <div class="wizard-step" id="step3">
+            <div class="itin-header-row">
+                <div>
+                    <h2 class="step-title" style="margin-bottom:6px" data-i18n="p3-itin-title">Your Itinerary</h2>
+                    <div class="itin-meta" id="itin-meta"></div>
+                </div>
+                <div class="step3-main-actions">
+                    <button class="ghost-btn" onclick="goStep(2)" data-i18n="p3-back">← Back</button>
+                </div>
+            </div>
+            <div id="days-container"></div>
+
+            <!-- Sticky bar action buttons rendered via JS -->
+            <div id="s3-action-row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"></div>
+        </div>
+    </div>
+
+    <!-- ░░ STICKY BAR ░░ -->
+    <div class="sticky-bar" id="sticky-bar" style="display:none">
+        <div class="cost-display">
+            <span data-i18n="p3-est-cost">Estimated Total:</span>&nbsp;<span id="total-cost-display">₹0</span>
+        </div>
+        <div class="sticky-actions">
+            <div class="copy-tooltip" id="copy-tooltip" data-i18n="p3-copied">Copied!</div>
+            <button class="cta-btn" style="padding:10px 22px;font-size:.88rem" onclick="saveItinerary()"
+                data-i18n="p3-save">💾 Save Itinerary</button>
+            <button class="cta-btn"
+                style="padding:10px 22px;font-size:.88rem;background:transparent;border:1px solid rgba(0,210,255,.4);color:#00D2FF"
+                onclick="copyLink()" data-i18n="p3-copy">📋 Copy Link</button>
+        </div>
+    </div>
+
+    <!-- ░░ ADD ACTIVITY MODAL ░░ -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-box">
+            <h3 class="modal-title" data-i18n="p3-modal-title">Add Activity</h3>
+            <input type="hidden" id="modal-day-idx" />
+            <div class="form-group">
+                <label class="modal-label" data-i18n="p3-act-name">Activity Name</label>
+                <input type="text" class="modal-input" id="modal-name" data-i18n-placeholder="p3-act-name-ph"
+                    placeholder="e.g. Visit Eiffel Tower" />
+            </div>
+            <div class="modal-row">
+                <div>
+                    <label class="modal-label" data-i18n="p3-act-slot">Time Slot</label>
+                    <select class="modal-select" id="modal-slot">
+                        <option value="Morning" data-i18n="p3-morning">Morning</option>
+                        <option value="Afternoon" data-i18n="p3-afternoon">Afternoon</option>
+                        <option value="Evening" data-i18n="p3-evening">Evening</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="modal-label" data-i18n="p3-act-dur">Duration</label>
+                    <input type="text" class="modal-input" id="modal-dur" placeholder="2 hrs" />
+                </div>
+            </div>
+            <div class="form-group" style="margin-top:14px">
+                <label class="modal-label" data-i18n="p3-act-cost">Cost (₹)</label>
+                <input type="number" class="modal-input" id="modal-cost" placeholder="500" min="0" />
+            </div>
+            <div class="modal-actions">
+                <button class="ghost-btn" onclick="closeModalDirect()" data-i18n="p3-cancel">Cancel</button>
+                <button class="cta-btn" style="flex:1;justify-content:center" onclick="addActivityFromModal()"
+                    data-i18n="p3-add-act">Add Activity</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer id="footer" role="contentinfo" style="margin-top:0">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo"><img src="Travatar Logo.png" alt="Travator"
+                        class="logo-img" /></a>
+                <p data-i18n="footer-desc">Your trusted companion for extraordinary travel experiences.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn">📸</a><a href="#" class="social-btn">🐦</a>
+                    <a href="#" class="social-btn">👤</a><a href="#" class="social-btn">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-company-title">Company</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fc-about">About Us</a></li>
+                    <li><a href="#" data-i18n="fc-team">Our Team</a></li>
+                    <li><a href="#" data-i18n="fc-careers">Careers</a></li>
+                    <li><a href="#" data-i18n="fc-press">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-services-title">Services</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fs-holiday">Holiday Packages</a></li>
+                    <li><a href="#" data-i18n="fs-hotel">Hotel Booking</a></li>
+                    <li><a href="#" data-i18n="fs-flight">Flight Booking</a></li>
+                    <li><a href="#" data-i18n="fs-visa">Visa Assistance</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4 data-i18n="footer-newsletter-title">Stay in the Loop</h4>
+                <p data-i18n="footer-newsletter-desc">Get deals and tips in your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" />
+                    <button type="submit" class="newsletter-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span data-i18n="newsletter-btn-text">Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <a href="index.html">Travator</a>. All rights reserved. Made with ❤️ for explorers.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script>
+        /* ============================================================
+           TRIP PLANNER — script
+           ============================================================ */
+
+        /* ── TRANSLATIONS ── */
+        const strings = {
+            en: {
+                'nav-home': 'Home', 'nav-destinations': 'Destinations', 'nav-packages': 'Trip Planner',
+                'nav-hotels': 'Hotels', 'nav-blog': 'Blog', 'nav-contact': 'Contact', 'nav-book-now': 'Book Now',
+                'p3-hero-title': 'Trip Planner', 'p3-hero-sub': 'Build your perfect itinerary in 3 steps',
+                'p3-step1-label': 'Basics', 'p3-step2-label': 'Interests', 'p3-step3-label': 'Itinerary',
+                'p3-basics-title': 'Tell us about your trip',
+                'p3-dest-label': 'Destination', 'p3-dest-ph': 'Where are you going?',
+                'p3-date-from': 'From', 'p3-date-to': 'To', 'p3-travelers': 'Travelers',
+                'p3-accom': 'Accommodation',
+                'p3-budget-stay': 'Budget', 'p3-budget-price': '~₹1,500/night',
+                'p3-mid-stay': 'Mid-range', 'p3-mid-price': '~₹4,000/night',
+                'p3-luxury-stay': 'Luxury', 'p3-luxury-price': '~₹12,000/night',
+                'p3-next': 'Next Step →',
+                'p3-interests-title': 'What do you love?',
+                'p3-int-beach': 'Beach', 'p3-int-mtn': 'Mountains', 'p3-int-culture': 'Culture',
+                'p3-int-food': 'Food', 'p3-int-shop': 'Shopping', 'p3-int-wild': 'Wildlife',
+                'p3-back': '← Back', 'p3-generate': 'Generate Itinerary →',
+                'p3-itin-title': 'Your Itinerary',
+                'p3-morning': 'Morning', 'p3-afternoon': 'Afternoon', 'p3-evening': 'Evening',
+                'p3-est-cost': 'Estimated Total:', 'p3-copied': 'Copied!',
+                'p3-save': '💾 Save Itinerary', 'p3-copy': '📋 Copy Link',
+                'p3-modal-title': 'Add Activity',
+                'p3-act-name': 'Activity Name', 'p3-act-name-ph': 'e.g. Visit Eiffel Tower',
+                'p3-act-slot': 'Time Slot', 'p3-act-dur': 'Duration', 'p3-act-cost': 'Cost (₹)',
+                'p3-cancel': 'Cancel', 'p3-add-act': 'Add Activity',
+                'p3-add-btn': '+ Add Activity',
+                'p3-remove': '✕',
+                'footer-desc': 'Your trusted companion for extraordinary travel experiences.',
+                'footer-company-title': 'Company', 'footer-services-title': 'Services',
+                'footer-newsletter-title': 'Stay in the Loop', 'footer-newsletter-desc': 'Get deals and tips in your inbox.',
+                'newsletter-btn-text': 'Subscribe',
+                'fc-about': 'About Us', 'fc-team': 'Our Team', 'fc-careers': 'Careers', 'fc-press': 'Press',
+                'fs-holiday': 'Holiday Packages', 'fs-hotel': 'Hotel Booking', 'fs-flight': 'Flight Booking', 'fs-visa': 'Visa Assistance',
+            },
+            mr: {
+                'nav-home': 'मुखपृष्ठ', 'nav-destinations': 'गंतव्ये', 'nav-packages': 'प्रवास नियोजक',
+                'nav-hotels': 'हॉटेल्स', 'nav-blog': 'ब्लॉग', 'nav-contact': 'संपर्क', 'nav-book-now': 'आत्ताच बुक करा',
+                'p3-hero-title': 'प्रवास नियोजक', 'p3-hero-sub': '३ चरणांमध्ये तुमचा परिपूर्ण प्रवास तयार करा',
+                'p3-step1-label': 'मूलभूत', 'p3-step2-label': 'आवडी', 'p3-step3-label': 'वेळापत्रक',
+                'p3-basics-title': 'तुमच्या प्रवासाबद्दल सांगा',
+                'p3-dest-label': 'गंतव्यस्थान', 'p3-dest-ph': 'कुठे जायचे आहे?',
+                'p3-date-from': 'पासून', 'p3-date-to': 'पर्यंत', 'p3-travelers': 'प्रवासी',
+                'p3-accom': 'निवास',
+                'p3-budget-stay': 'बजेट', 'p3-budget-price': '~₹१,५००/रात्र',
+                'p3-mid-stay': 'मध्यम', 'p3-mid-price': '~₹४,०००/रात्र',
+                'p3-luxury-stay': 'लक्झरी', 'p3-luxury-price': '~₹१२,०००/रात्र',
+                'p3-next': 'पुढचा टप्पा →',
+                'p3-interests-title': 'तुम्हाला काय आवडते?',
+                'p3-int-beach': 'समुद्रकिनारा', 'p3-int-mtn': 'पर्वत', 'p3-int-culture': 'संस्कृती',
+                'p3-int-food': 'खाद्यपदार्थ', 'p3-int-shop': 'खरेदी', 'p3-int-wild': 'वन्यजीव',
+                'p3-back': '← मागे', 'p3-generate': 'वेळापत्रक तयार करा →',
+                'p3-itin-title': 'तुमचे वेळापत्रक',
+                'p3-morning': 'सकाळ', 'p3-afternoon': 'दुपार', 'p3-evening': 'संध्याकाळ',
+                'p3-est-cost': 'एकूण अंदाज:', 'p3-copied': 'कॉपी झाले!',
+                'p3-save': '💾 जतन करा', 'p3-copy': '📋 लिंक कॉपी करा',
+                'p3-modal-title': 'क्रियाकलाप जोडा',
+                'p3-act-name': 'क्रियाकलापाचे नाव', 'p3-act-name-ph': 'उदा. इफेल टॉवर भेट',
+                'p3-act-slot': 'वेळ स्लॉट', 'p3-act-dur': 'कालावधी', 'p3-act-cost': 'खर्च (₹)',
+                'p3-cancel': 'रद्द करा', 'p3-add-act': 'जोडा',
+                'p3-add-btn': '+ क्रियाकलाप जोडा',
+                'p3-remove': '✕',
+                'footer-desc': 'असाधारण प्रवास अनुभवांसाठी तुमचा विश्वासू साथीदार.',
+                'footer-company-title': 'कंपनी', 'footer-services-title': 'सेवा',
+                'footer-newsletter-title': 'माहितीत राहा', 'footer-newsletter-desc': 'डील इनबॉक्समध्ये मिळवा.',
+                'newsletter-btn-text': 'सदस्यता घ्या',
+                'fc-about': 'आमच्याबद्दल', 'fc-team': 'आमची टीम', 'fc-careers': 'करिअर', 'fc-press': 'प्रेस',
+                'fs-holiday': 'सुट्टी पॅकेजेस', 'fs-hotel': 'हॉटेल बुकिंग', 'fs-flight': 'विमान बुकिंग', 'fs-visa': 'व्हिसा सहाय्य',
+            }
+        };
+        let currentLang = 'en';
+        function applyTranslations(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (strings[lang][k] != null) el.textContent = strings[lang][k];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const k = el.getAttribute('data-i18n-placeholder');
+                if (strings[lang][k]) el.placeholder = strings[lang][k];
+            });
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
+            document.documentElement.lang = lang === 'mr' ? 'mr' : 'en';
+        }
+        function setLang(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+            document.body.style.transition = 'opacity .15s ease';
+            document.body.style.opacity = '0';
+            setTimeout(() => { applyTranslations(lang); document.body.style.opacity = '1'; }, 150);
+        }
+
+        /* ── NAVBAR SCROLL ── */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', scrollY > 80), { passive: true });
+
+        /* ── AUTOCOMPLETE ── */
+        const CITIES = ['Bali, Indonesia', 'Paris, France', 'Tokyo, Japan', 'Maldives', 'Santorini, Greece',
+            'Kerala, India', 'New York, USA', 'Swiss Alps, Switzerland', 'Machu Picchu, Peru',
+            'Amsterdam, Netherlands'];
+        const destInput = document.getElementById('dest-input');
+        const acList = document.getElementById('autocomplete-list');
+        destInput.addEventListener('input', () => {
+            const q = destInput.value.toLowerCase().trim();
+            acList.innerHTML = '';
+            if (!q) { acList.classList.remove('open'); return; }
+            const matches = CITIES.filter(c => c.toLowerCase().includes(q));
+            if (!matches.length) { acList.classList.remove('open'); return; }
+            matches.forEach(c => {
+                const li = document.createElement('li'); li.className = 'autocomplete-item'; li.textContent = c;
+                li.setAttribute('role', 'option');
+                li.addEventListener('mousedown', () => { destInput.value = c; acList.classList.remove('open'); });
+                acList.appendChild(li);
+            });
+            acList.classList.add('open');
+        });
+        document.addEventListener('click', e => { if (!destInput.contains(e.target)) acList.classList.remove('open'); });
+
+        /* ── STEPPER ── */
+        let travelers = 2;
+        document.getElementById('inc-btn').onclick = () => { if (travelers < 20) { travelers++; document.getElementById('traveler-count').textContent = travelers; } };
+        document.getElementById('dec-btn').onclick = () => { if (travelers > 1) { travelers--; document.getElementById('traveler-count').textContent = travelers; } };
+
+        /* ── ACCOMMODATION ── */
+        let selectedAccom = 'Mid-range';
+        function selectAccom(el) {
+            document.querySelectorAll('.accom-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedAccom = el.getAttribute('data-accom');
+        }
+
+        /* ── INTERESTS ── */
+        function toggleInterest(el) { el.classList.toggle('selected'); }
+
+        /* ── WIZARD STEPS ── */
+        function goStep(n) {
+            document.querySelectorAll('.wizard-step').forEach((s, i) => s.classList.toggle('active', i === n - 1));
+            updateProgress(n);
+            if (n === 3) document.getElementById('sticky-bar').style.display = 'flex';
+            else document.getElementById('sticky-bar').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function updateProgress(active) {
+            for (let i = 1; i <= 3; i++) {
+                const circle = document.getElementById('pc' + i);
+                const label = document.getElementById('pl' + i);
+                circle.classList.remove('active', 'done');
+                label.classList.remove('active', 'done');
+                if (i < active) {
+                    circle.classList.add('done'); circle.textContent = '✓';
+                    label.classList.add('done');
+                } else if (i === active) {
+                    circle.classList.add('active'); circle.textContent = i;
+                    label.classList.add('active');
+                } else {
+                    circle.textContent = i;
+                }
+                if (i < 3) {
+                    const line = document.getElementById('line' + i);
+                    line.classList.toggle('done', i < active);
+                }
+            }
+        }
+        document.getElementById('next1-btn').onclick = () => goStep(2);
+
+        /* ── ITINERARY DATA ── */
+        const itinData = []; // [{dayLabel, date, slots:{Morning:[],Afternoon:[],Evening:[]}}]
+
+        /* Activity pools by interest */
+        const actPool = {
+            Beach: [{ e: '🏖️', n: 'Beach Walk', d: '2 hrs', c: 0 }, { e: '🤿', n: 'Snorkelling', d: '3 hrs', c: 1500 }, { e: '🚤', n: 'Boat Ride', d: '1.5 hrs', c: 2000 }],
+            Mountains: [{ e: '🥾', n: 'Trek to Summit', d: '4 hrs', c: 500 }, { e: '📸', n: 'Scenic Photography', d: '2 hrs', c: 0 }, { e: '⛺', n: 'Campfire Evening', d: '2 hrs', c: 800 }],
+            Culture: [{ e: '🏛️', n: 'Museum Visit', d: '2.5 hrs', c: 600 }, { e: '🕌', n: 'Temple Tour', d: '1.5 hrs', c: 200 }, { e: '🎨', n: 'Art Gallery', d: '2 hrs', c: 400 }],
+            Food: [{ e: '🍛', n: 'Local Food Tour', d: '3 hrs', c: 1200 }, { e: '👨‍🍳', n: 'Cooking Class', d: '2 hrs', c: 2500 }, { e: '☕', n: 'Café Hopping', d: '2 hrs', c: 600 }],
+            Shopping: [{ e: '🛍️', n: 'Local Market', d: '2 hrs', c: 3000 }, { e: '🏪', n: 'Mall Shopping', d: '3 hrs', c: 5000 }, { e: '🎁', n: 'Souvenir Hunt', d: '1 hr', c: 1000 }],
+            Wildlife: [{ e: '🦁', n: 'Safari Drive', d: '4 hrs', c: 4500 }, { e: '🐘', n: 'Nature Reserve', d: '3 hrs', c: 1800 }, { e: '🦜', n: 'Bird Watching', d: '2 hrs', c: 500 }],
+            Default: [{ e: '🚶', n: 'City Walk', d: '2 hrs', c: 0 }, { e: '🌅', n: 'Sunset Viewing', d: '1 hr', c: 0 }, { e: '🍽️', n: 'Local Dinner', d: '2 hrs', c: 800 }],
+        };
+        const accomCostPerNight = { Budget: 1500, 'Mid-range': 4000, Luxury: 12000 };
+        const slotKeys = ['Morning', 'Afternoon', 'Evening'];
+
+        function generateItinerary() {
+            const dest = document.getElementById('dest-input').value || 'Your Destination';
+            const from = document.getElementById('date-from').value;
+            const to = document.getElementById('date-to').value;
+
+            /* Work out date range (max 5 days for display) */
+            let startDate = from ? new Date(from) : new Date();
+            let endDate = to ? new Date(to) : new Date(startDate.getTime() + 4 * 86400000);
+            let diffDays = Math.round((endDate - startDate) / 86400000) + 1;
+            if (diffDays < 1) diffDays = 1;
+            if (diffDays > 5) diffDays = 5;
+
+            const interests = [...document.querySelectorAll('.interest-card.selected')].map(c => c.getAttribute('data-int'));
+            const pools = interests.length ? interests.map(i => actPool[i] || []).flat() : actPool.Default;
+
+            itinData.length = 0;
+            for (let d = 0; d < diffDays; d++) {
+                const dayDate = new Date(startDate.getTime() + d * 86400000);
+                const slots = { Morning: [], Afternoon: [], Evening: [] };
+                slotKeys.forEach((slot, si) => {
+                    const pick = pools[(d * 3 + si) % pools.length] || actPool.Default[si % 3];
+                    slots[slot].push({ ...pick, id: crypto.randomUUID() });
+                });
+                itinData.push({
+                    dayLabel: 'Day ' + (d + 1),
+                    date: dayDate.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }),
+                    slots,
+                });
+            }
+
+            /* Update meta */
+            const nights = diffDays - 1 || 1;
+            document.getElementById('itin-meta').textContent =
+                `${dest} · ${travelers} traveller${travelers > 1 ? 's' : ''} · ${diffDays} day${diffDays > 1 ? 's' : ''} · ${selectedAccom}`;
+
+            renderItinerary();
+            goStep(3);
+        }
+
+        function renderItinerary() {
+            const container = document.getElementById('days-container');
+            container.innerHTML = '';
+            let totalCost = 0;
+            const lang = currentLang;
+            const t = strings[lang];
+
+            itinData.forEach((day, di) => {
+                // count cost
+                slotKeys.forEach(sl => day.slots[sl].forEach(a => totalCost += Number(a.c) || 0));
+
+                const card = document.createElement('div');
+                card.className = 'day-card';
+                card.innerHTML = `
+      <div class="day-header" onclick="toggleDay(${di})">
+        <div><span class="day-title">${t['p3-step3-label'] ? '' : ''}${day.dayLabel}</span><span class="day-date">${day.date}</span></div>
+        <span class="day-chevron" id="chev-${di}">▾</span>
+      </div>
+      <div class="day-body" id="body-${di}">
+        ${slotKeys.map(slot => `
+          <div class="slot-section">
+            <div class="slot-label">${slotEmoji(slot)} ${t['p3-' + slot.toLowerCase()] || slot}</div>
+            <div id="slot-${di}-${slot}" data-day="${di}" data-slot="${slot}">
+              ${day.slots[slot].map(a => activityHTML(di, slot, a)).join('')}
+            </div>
+          </div>`).join('')}
+        <button class="add-activity-btn" onclick="openModal(${di})">+ ${t['p3-add-btn'] || 'Add Activity'}</button>
+      </div>`;
+                container.appendChild(card);
+            });
+
+            // Add accom cost
+            const nights = (itinData.length - 1) || 1;
+            const accomNightly = accomCostPerNight[selectedAccom] || 4000;
+            totalCost += accomNightly * nights * travelers;
+
+            document.getElementById('total-cost-display').textContent = '₹' + totalCost.toLocaleString('en-IN');
+            initDragDrop();
+        }
+
+        function activityHTML(di, slot, a) {
+            return `<div class="activity-row" draggable="true" data-id="${a.id}" data-day="${di}" data-slot="${slot}">
+    <span class="drag-handle">⠿</span>
+    <span class="activity-emoji">${a.e}</span>
+    <span class="activity-name">${a.n}</span>
+    <span class="duration-chip">${a.d}</span>
+    <span class="cost-badge">₹${Number(a.c).toLocaleString('en-IN')}</span>
+    <button class="remove-btn" onclick="removeActivity('${a.id}',${di},'${slot}')" title="Remove">✕</button>
+  </div>`;
+        }
+
+        function slotEmoji(s) { return { Morning: '🌅', Afternoon: '☀️', Evening: '🌙' }[s] || '' }
+
+        function toggleDay(di) {
+            const body = document.getElementById('body-' + di);
+            const chev = document.getElementById('chev-' + di);
+            const collapsed = body.classList.toggle('collapsed');
+            chev.textContent = collapsed ? '▸' : '▾';
+        }
+
+        function removeActivity(id, di, slot) {
+            itinData[di].slots[slot] = itinData[di].slots[slot].filter(a => a.id !== id);
+            renderItinerary();
+        }
+
+        /* ── DRAG TO REORDER ── */
+        let dragSrc = null;
+        function initDragDrop() {
+            document.querySelectorAll('.activity-row').forEach(row => {
+                row.addEventListener('dragstart', e => {
+                    dragSrc = row;
+                    e.dataTransfer.effectAllowed = 'move';
+                    setTimeout(() => row.style.opacity = '.5', 0);
+                });
+                row.addEventListener('dragend', () => { row.style.opacity = '1'; dragSrc = null; });
+                row.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    row.classList.add('drag-over');
+                });
+                row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+                row.addEventListener('drop', e => {
+                    e.preventDefault();
+                    row.classList.remove('drag-over');
+                    if (!dragSrc || dragSrc === row) return;
+                    const srcId = dragSrc.getAttribute('data-id');
+                    const srcDi = +dragSrc.getAttribute('data-day');
+                    const srcSlot = dragSrc.getAttribute('data-slot');
+                    const tgtDi = +row.getAttribute('data-day');
+                    const tgtSlot = row.getAttribute('data-slot');
+                    const tgtId = row.getAttribute('data-id');
+                    const srcArr = itinData[srcDi].slots[srcSlot];
+                    const tgtArr = itinData[tgtDi].slots[tgtSlot];
+                    const srcIdx = srcArr.findIndex(a => a.id === srcId);
+                    const [moved] = srcArr.splice(srcIdx, 1);
+                    const tgtIdx = tgtArr.findIndex(a => a.id === tgtId);
+                    tgtArr.splice(tgtIdx, 0, moved);
+                    renderItinerary();
+                });
+            });
+        }
+
+        /* ── ADD ACTIVITY MODAL ── */
+        function openModal(di) {
+            document.getElementById('modal-day-idx').value = di;
+            document.getElementById('modal-name').value = '';
+            document.getElementById('modal-cost').value = '';
+            document.getElementById('modal-dur').value = '';
+            document.getElementById('modal-overlay').classList.add('open');
+        }
+        function closeModal(e) { if (e.target === document.getElementById('modal-overlay')) closeModalDirect(); }
+        function closeModalDirect() { document.getElementById('modal-overlay').classList.remove('open'); }
+        function addActivityFromModal() {
+            const di = +document.getElementById('modal-day-idx').value;
+            const name = document.getElementById('modal-name').value.trim() || 'Activity';
+            const slot = document.getElementById('modal-slot').value;
+            const dur = document.getElementById('modal-dur').value.trim() || '1 hr';
+            const cost = +document.getElementById('modal-cost').value || 0;
+            itinData[di].slots[slot].push({ e: '📌', n: name, d: dur, c: cost, id: crypto.randomUUID() });
+            closeModalDirect();
+            renderItinerary();
+        }
+
+        /* ── SAVE ITINERARY ── */
+        function saveItinerary() {
+            const dest = document.getElementById('itin-meta').textContent;
+            let txt = `TRAVATOR — ITINERARY\n${'='.repeat(40)}\n${dest}\n${'='.repeat(40)}\n\n`;
+            itinData.forEach(day => {
+                txt += `${day.dayLabel} — ${day.date}\n${'-'.repeat(30)}\n`;
+                slotKeys.forEach(slot => {
+                    txt += `  ${slot}:\n`;
+                    day.slots[slot].forEach(a => { txt += `    ${a.e} ${a.n} (${a.d}) — ₹${Number(a.c).toLocaleString('en-IN')}\n`; });
+                });
+                txt += '\n';
+            });
+            txt += `Estimated Total: ${document.getElementById('total-cost-display').textContent}\n`;
+            const blob = new Blob([txt], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'travator-itinerary.txt'; a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        /* ── COPY LINK ── */
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const tip = document.getElementById('copy-tooltip');
+                tip.classList.add('show');
+                setTimeout(() => tip.classList.remove('show'), 2000);
+            });
+        }
+
+        /* ── INIT ── */
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTranslations('en');
+            // Default dates: today + 5 days
+            const today = new Date();
+            const end = new Date(today.getTime() + 4 * 86400000);
+            document.getElementById('date-from').value = today.toISOString().slice(0, 10);
+            document.getElementById('date-to').value = end.toISOString().slice(0, 10);
+        });
+    </script>
+</body>
+
+</html>

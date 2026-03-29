@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Calculator — Travator</title>
+    <meta name="description"
+        content="Plan your travel budget with Travator's smart calculator. Compare destinations, convert currencies, and export your budget." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="budget.css" />
+</head>
+
+<body>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation"></nav>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="budget-hero">
+        <div class="budget-hero-bg"></div>
+        <div class="budget-hero-ov"></div>
+        <div class="budget-hero-content">
+            <h1 data-i18n="b-hero-title">Budget Calculator</h1>
+            <p data-i18n="b-hero-sub">Travel smart, spend right</p>
+        </div>
+    </section>
+
+    <!-- ░░ MAIN 2-COLUMN LAYOUT ░░ -->
+    <div class="budget-layout">
+
+        <!-- LEFT: INPUT PANEL -->
+        <div class="input-panel glass-card">
+            <h2 class="panel-title" data-i18n="b-plan">Plan Your Budget</h2>
+
+            <!-- Destination -->
+            <div class="form-group">
+                <label class="form-label" data-i18n="b-dest">📍 Destination</label>
+                <select class="form-select" id="dest-select">
+                    <option value="" data-i18n="b-choose">Choose destination...</option>
+                    <option value="goa">Goa</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="kerala">Kerala</option>
+                    <option value="rajasthan">Rajasthan</option>
+                    <option value="manali">Manali</option>
+                    <option value="bali">Bali</option>
+                    <option value="paris">Paris</option>
+                    <option value="tokyo">Tokyo</option>
+                    <option value="dubai">Dubai</option>
+                    <option value="london">London</option>
+                    <option value="newyork">New York</option>
+                </select>
+            </div>
+
+            <!-- Duration Slider -->
+            <div class="form-group">
+                <label class="form-label" data-i18n="b-duration">🌙 Trip Duration</label>
+                <div class="slider-wrap">
+                    <input type="range" id="duration-slider" min="1" max="30" value="5" class="teal-slider" />
+                    <div class="slider-val" id="duration-val">5 <span data-i18n="b-nights">nights</span></div>
+                </div>
+            </div>
+
+            <!-- Travelers Stepper -->
+            <div class="form-group">
+                <label class="form-label" data-i18n="b-travelers">👥 Travelers</label>
+                <div class="stepper">
+                    <button class="stepper-btn" id="trav-minus" aria-label="Decrease travelers">−</button>
+                    <span class="stepper-val" id="trav-val">2</span>
+                    <button class="stepper-btn" id="trav-plus" aria-label="Increase travelers">+</button>
+                </div>
+            </div>
+
+            <!-- Accommodation Toggles -->
+            <div class="form-group">
+                <label class="form-label" data-i18n="b-accom">🏨 Accommodation</label>
+                <div class="toggle-row" id="accom-row">
+                    <button class="toggle-card" data-val="budget">🏕️ <span data-i18n="b-budget">Budget</span></button>
+                    <button class="toggle-card selected" data-val="mid">🏨 <span
+                            data-i18n="b-mid">Mid-range</span></button>
+                    <button class="toggle-card" data-val="luxury">🏰 <span data-i18n="b-luxury">Luxury</span></button>
+                </div>
+            </div>
+
+            <!-- Style Toggles -->
+            <div class="form-group">
+                <label class="form-label" data-i18n="b-style">✨ Travel Style</label>
+                <div class="toggle-row" id="style-row">
+                    <button class="toggle-card" data-val="backpacker">🎒 <span
+                            data-i18n="b-backpacker">Backpacker</span></button>
+                    <button class="toggle-card selected" data-val="comfort">😌 <span
+                            data-i18n="b-comfort">Comfort</span></button>
+                    <button class="toggle-card" data-val="premium">💎 <span
+                            data-i18n="b-premium">Premium</span></button>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <button class="calc-btn" id="calc-btn" data-i18n="b-calc">Calculate Budget</button>
+        </div>
+
+        <!-- RIGHT: OUTPUT PANEL -->
+        <div class="output-panel" id="output-panel">
+            <div class="output-placeholder" id="output-placeholder">
+                <div class="placeholder-emoji">🧮</div>
+                <p data-i18n="b-placeholder">Select a destination and hit Calculate!</p>
+            </div>
+            <div class="output-content" id="output-content" style="display:none;">
+                <h2 class="panel-title" data-i18n="b-breakdown">Budget Breakdown</h2>
+                <div class="chart-wrap">
+                    <canvas id="donut-canvas" width="260" height="260"></canvas>
+                    <div class="chart-center">
+                        <span class="chart-label" data-i18n="b-total">Total</span>
+                        <span class="chart-amount" id="chart-total">₹0</span>
+                    </div>
+                </div>
+                <div class="legend" id="legend"></div>
+                <h3 class="table-title" data-i18n="b-itemized">Itemized Costs</h3>
+                <div class="table-wrap">
+                    <table class="cost-table" id="cost-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="b-cat">Category</th>
+                                <th data-i18n="b-unit">Unit Cost</th>
+                                <th data-i18n="b-units">Units</th>
+                                <th data-i18n="b-total-col">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cost-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ░░ COMPARE DESTINATIONS ░░ -->
+    <section class="compare-section">
+        <h2 class="section-title" data-i18n="b-compare">Compare up to 3 destinations</h2>
+        <div class="compare-controls" id="compare-controls">
+            <button class="add-dest-btn" id="add-dest-btn" data-i18n="b-add-dest">+ Add destination</button>
+        </div>
+        <div class="compare-table-wrap" id="compare-table-wrap" style="display:none;">
+            <table class="compare-table" id="compare-table"></table>
+        </div>
+    </section>
+
+    <!-- ░░ CURRENCY CONVERTER ░░ -->
+    <section class="converter-strip">
+        <h2 class="section-title" data-i18n="b-converter">Currency Converter</h2>
+        <div class="converter-row">
+            <div class="conv-input-wrap">
+                <span class="conv-symbol">₹</span>
+                <input type="number" class="conv-input" id="conv-input" value="10000" placeholder="Amount in ₹" />
+            </div>
+            <select class="conv-select" id="conv-select">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="AED">AED (د.إ)</option>
+                <option value="JPY">JPY (¥)</option>
+            </select>
+            <div class="conv-result" id="conv-result">≈ $119.05</div>
+        </div>
+    </section>
+
+    <!-- ░░ TIPS & EXPORT ░░ -->
+    <section class="tips-section">
+        <h2 class="section-title" data-i18n="b-tips-title">Smart Travel Tips</h2>
+        <div class="tips-grid" id="tips-grid"></div>
+        <div class="export-wrap">
+            <button class="export-btn" id="export-btn" data-i18n="b-export">📥 Export Budget</button>
+        </div>
+    </section>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer id="footer" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" aria-label="Travator Home">
+                    <img src="Travatar Logo.png" alt="Travator" class="logo-img" />
+                </a>
+                <p data-i18n="footer-desc">Your trusted companion for extraordinary travel experiences. We make every
+                    journey a story worth telling.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Twitter / X">🐦</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+                    <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-company-title">Company</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fc-about">About Us</a></li>
+                    <li><a href="#" data-i18n="fc-team">Our Team</a></li>
+                    <li><a href="#" data-i18n="fc-careers">Careers</a></li>
+                    <li><a href="#" data-i18n="fc-press">Press</a></li>
+                    <li><a href="#" data-i18n="fc-partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-services-title">Services</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fs-holiday">Holiday Packages</a></li>
+                    <li><a href="#" data-i18n="fs-hotel">Hotel Booking</a></li>
+                    <li><a href="#" data-i18n="fs-flight">Flight Booking</a></li>
+                    <li><a href="#" data-i18n="fs-visa">Visa Assistance</a></li>
+                    <li><a href="#" data-i18n="fs-insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4 data-i18n="footer-newsletter-title">Stay in the Loop</h4>
+                <p data-i18n="footer-newsletter-desc">Get exclusive deals, travel tips, and destination inspiration
+                    delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email"
+                        aria-label="Newsletter email" />
+                    <button type="submit" class="newsletter-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span data-i18n="newsletter-btn-text">Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <a href="index.html">Travator</a>. All rights reserved. Made with ❤️ for explorers.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script src="budget-data.js"></script>
+    <script src="budget.js"></script>
+</body>
+
+</html>

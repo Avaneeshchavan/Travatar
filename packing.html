@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Packing List Generator — Travator</title>
+    <meta name="description"
+        content="Generate a smart packing list based on your trip climate, type, and duration. Never forget the essentials." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="packing.css" />
+</head>
+
+<body>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation"></nav>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="pack-hero">
+        <div class="pack-hero-bg"></div>
+        <div class="pack-hero-ov"></div>
+        <div class="pack-hero-content">
+            <h1 data-i18n="p-hero-title">Packing List Generator</h1>
+            <p data-i18n="p-hero-sub">Never forget the essentials</p>
+        </div>
+    </section>
+
+    <!-- ░░ INPUT FORM ░░ -->
+    <section class="pack-form-section">
+        <div class="pack-form-card" id="pack-form">
+
+            <!-- Climate -->
+            <div class="form-group">
+                <label for="climate-select" data-i18n="p-climate">🌦️ Climate</label>
+                <select id="climate-select">
+                    <option value="hot" data-i18n-opt="p-cl-hot">☀️ Hot & Sunny</option>
+                    <option value="cold" data-i18n-opt="p-cl-cold">❄️ Cold & Snowy</option>
+                    <option value="tropical" data-i18n-opt="p-cl-tropical">🌴 Tropical</option>
+                    <option value="rainy" data-i18n-opt="p-cl-rainy">🌧️ Rainy</option>
+                    <option value="mild" data-i18n-opt="p-cl-mild">🍂 Mild</option>
+                </select>
+            </div>
+
+            <!-- Trip Type -->
+            <div class="form-group">
+                <label data-i18n="p-trip-type">✈️ Trip Type</label>
+                <div class="radio-cards" id="trip-type-cards">
+                    <label class="radio-card active">
+                        <input type="radio" name="trip-type" value="beach" checked />
+                        <span class="rc-emoji">🏖️</span>
+                        <span class="rc-label" data-i18n="p-tt-beach">Beach</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="trip-type" value="business" />
+                        <span class="rc-emoji">💼</span>
+                        <span class="rc-label" data-i18n="p-tt-business">Business</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="trip-type" value="adventure" />
+                        <span class="rc-emoji">🧗</span>
+                        <span class="rc-label" data-i18n="p-tt-adventure">Adventure</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="trip-type" value="city" />
+                        <span class="rc-emoji">🏙️</span>
+                        <span class="rc-label" data-i18n="p-tt-city">City Break</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="trip-type" value="honeymoon" />
+                        <span class="rc-emoji">💒</span>
+                        <span class="rc-label" data-i18n="p-tt-honeymoon">Honeymoon</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="trip-type" value="family" />
+                        <span class="rc-emoji">👨‍👩‍👧</span>
+                        <span class="rc-label" data-i18n="p-tt-family">Family</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Duration Slider -->
+            <div class="form-group">
+                <label data-i18n="p-duration">📅 Duration</label>
+                <div class="slider-wrap">
+                    <input type="range" id="duration-slider" min="1" max="30" value="7" />
+                    <div class="slider-val" id="slider-val">7 <span data-i18n="p-days">days</span></div>
+                </div>
+            </div>
+
+            <!-- Traveler Type -->
+            <div class="form-group">
+                <label data-i18n="p-traveler">👤 Traveler Type</label>
+                <div class="radio-cards traveler-cards" id="traveler-cards">
+                    <label class="radio-card active">
+                        <input type="radio" name="traveler" value="solo" checked />
+                        <span class="rc-emoji">🧍</span>
+                        <span class="rc-label" data-i18n="p-tr-solo">Solo</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="traveler" value="couple" />
+                        <span class="rc-emoji">👫</span>
+                        <span class="rc-label" data-i18n="p-tr-couple">Couple</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="traveler" value="family-kids" />
+                        <span class="rc-emoji">👨‍👩‍👧‍👦</span>
+                        <span class="rc-label" data-i18n="p-tr-family">Family with Kids</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="traveler" value="senior" />
+                        <span class="rc-emoji">👴</span>
+                        <span class="rc-label" data-i18n="p-tr-senior">Senior</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button class="generate-btn" id="generate-btn" onclick="generateList()">
+                <span data-i18n="p-generate">Generate My Packing List ✈️</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ░░ OUTPUT SECTION ░░ -->
+    <section class="pack-output" id="pack-output">
+        <!-- Progress Bar -->
+        <div class="progress-wrap" id="progress-wrap">
+            <div class="progress-info">
+                <span class="progress-text" id="progress-text">0 of 0 items packed</span>
+                <span class="progress-pct" id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Category Accordions -->
+        <div id="categories-container"></div>
+    </section>
+
+    <!-- ░░ STICKY BOTTOM BAR ░░ -->
+    <div class="bottom-bar" id="bottom-bar">
+        <div class="bottom-bar-inner">
+            <button class="ghost-btn" onclick="checkAll()">
+                <span>☑</span> <span data-i18n="p-check-all">Check All</span>
+            </button>
+            <button class="ghost-btn" onclick="uncheckAll()">
+                <span>☐</span> <span data-i18n="p-uncheck-all">Uncheck All</span>
+            </button>
+            <button class="print-btn" onclick="printList()">
+                <span>🖨️</span> <span data-i18n="p-print">Print List</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer id="footer" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" aria-label="Travator Home">
+                    <img src="Travatar Logo.png" alt="Travator" class="logo-img" />
+                </a>
+                <p data-i18n="footer-desc">Your trusted companion for extraordinary travel experiences. We make every
+                    journey a story worth telling.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Twitter / X">🐦</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+                    <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-company-title">Company</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fc-about">About Us</a></li>
+                    <li><a href="#" data-i18n="fc-team">Our Team</a></li>
+                    <li><a href="#" data-i18n="fc-careers">Careers</a></li>
+                    <li><a href="#" data-i18n="fc-press">Press</a></li>
+                    <li><a href="#" data-i18n="fc-partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-services-title">Services</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fs-holiday">Holiday Packages</a></li>
+                    <li><a href="#" data-i18n="fs-hotel">Hotel Booking</a></li>
+                    <li><a href="#" data-i18n="fs-flight">Flight Booking</a></li>
+                    <li><a href="#" data-i18n="fs-visa">Visa Assistance</a></li>
+                    <li><a href="#" data-i18n="fs-insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4 data-i18n="footer-newsletter-title">Stay in the Loop</h4>
+                <p data-i18n="footer-newsletter-desc">Get exclusive deals, travel tips, and destination inspiration
+                    delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email"
+                        aria-label="Newsletter email" />
+                    <button type="submit" class="newsletter-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span data-i18n="newsletter-btn-text">Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <a href="index.html">Travator</a>. All rights reserved. Made with ❤️ for explorers.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script src="packing.js"></script>
+</body>
+
+</html>

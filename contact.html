@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & FAQ — Travator</title>
+    <meta name="description"
+        content="Get in touch with Travator. Send us a message, find answers to FAQs, or chat live with our support team." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="contact.css" />
+</head>
+
+<body>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation"></nav>
+
+    <!-- ░░ HERO (30vh) ░░ -->
+    <section id="contact-hero">
+        <div class="contact-hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="contact-hero-content">
+            <h1 data-i18n="contact-hero-title">Get in Touch</h1>
+            <p data-i18n="contact-hero-sub">We're here to help plan your perfect escape</p>
+        </div>
+    </section>
+
+    <!-- ░░ TWO-COLUMN LAYOUT ░░ -->
+    <section id="contact-main">
+        <div class="contact-container">
+
+            <!-- LEFT: CONTACT FORM -->
+            <div class="contact-form-card glass-card" id="form-card">
+                <h2 data-i18n="form-title">Send a Message</h2>
+                <form id="contact-form" novalidate>
+                    <div class="field-group">
+                        <label for="c-name" data-i18n="form-name">Full Name</label>
+                        <input type="text" id="c-name" required />
+                        <span class="field-error" data-i18n="err-name">Please enter your name</span>
+                        <span class="field-valid">✓</span>
+                    </div>
+                    <div class="field-group">
+                        <label for="c-email" data-i18n="form-email">Email</label>
+                        <input type="email" id="c-email" required />
+                        <span class="field-error" data-i18n="err-email">Enter a valid email</span>
+                        <span class="field-valid">✓</span>
+                    </div>
+                    <div class="field-group">
+                        <label for="c-phone" data-i18n="form-phone">Phone</label>
+                        <input type="tel" id="c-phone" pattern="[0-9]{10}" maxlength="10" />
+                        <span class="field-error" data-i18n="err-phone">Enter a valid 10-digit number</span>
+                        <span class="field-valid">✓</span>
+                    </div>
+                    <div class="field-group">
+                        <label for="c-subject" data-i18n="form-subject">Subject</label>
+                        <select id="c-subject" required>
+                            <option value="" data-i18n="form-select-default">Select a topic</option>
+                            <option value="trip" data-i18n="form-opt-trip">Trip Planning</option>
+                            <option value="budget" data-i18n="form-opt-budget">Budget Help</option>
+                            <option value="tech" data-i18n="form-opt-tech">Technical Issue</option>
+                            <option value="partner" data-i18n="form-opt-partner">Partnership</option>
+                            <option value="other" data-i18n="form-opt-other">Other</option>
+                        </select>
+                        <span class="field-error" data-i18n="err-subject">Please select a subject</span>
+                        <span class="field-valid">✓</span>
+                    </div>
+                    <div class="field-group">
+                        <label for="c-message" data-i18n="form-message">Message</label>
+                        <textarea id="c-message" rows="5" required></textarea>
+                        <span class="field-error" data-i18n="err-message">Please enter a message</span>
+                        <span class="field-valid">✓</span>
+                    </div>
+                    <div class="attach-zone" id="attach-zone">
+                        <span>📎 <span data-i18n="form-attach">Attach a file</span></span>
+                        <input type="file" id="file-input" hidden />
+                        <span class="attach-name" id="attach-name"></span>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span class="btn-text" data-i18n="form-send">Send Message ✈️</span>
+                        <span class="btn-spinner"></span>
+                    </button>
+                </form>
+
+                <!-- Success Card (hidden by default) -->
+                <div class="success-card" id="success-card">
+                    <div class="success-icon">✓</div>
+                    <h3 data-i18n="success-title">Message Sent!</h3>
+                    <p data-i18n="success-desc">We'll get back within 24 hours</p>
+                </div>
+            </div>
+
+            <!-- RIGHT: CONTACT INFO -->
+            <div class="contact-info-col">
+                <div class="info-card glass-card">
+                    <div class="info-emoji">📧</div>
+                    <h4 data-i18n="info-email-label">Email</h4>
+                    <p>hello@travator.in</p>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="info-emoji">📞</div>
+                    <h4 data-i18n="info-phone-label">Phone</h4>
+                    <p>+91 98765 43210</p>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="info-emoji">📍</div>
+                    <h4 data-i18n="info-office-label">Office</h4>
+                    <p>42 Wanderlust Lane, Pune, Maharashtra 411001</p>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="map-placeholder">
+                    <span class="map-pin">📍</span>
+                    <p class="map-label">Travator HQ, Pune</p>
+                    <a href="https://maps.google.com/?q=Pune+Maharashtra" target="_blank" class="map-link"
+                        data-i18n="map-open">Open in Maps →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ░░ FAQ SECTION ░░ -->
+    <section id="faq">
+        <div class="faq-container">
+            <h2 class="section-title centered" data-i18n="faq-title">Frequently Asked Questions</h2>
+
+            <!-- Tabs -->
+            <div class="faq-tabs">
+                <button class="faq-tab active" data-tab="general" data-i18n="faq-tab-general">General</button>
+                <button class="faq-tab" data-tab="planning" data-i18n="faq-tab-planning">Planning</button>
+                <button class="faq-tab" data-tab="payments" data-i18n="faq-tab-payments">Payments</button>
+            </div>
+
+            <!-- General -->
+            <div class="faq-panel active" id="panel-general">
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-g1-q">What is Travator?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-g1-a">Travator is an AI-powered travel platform that helps you plan, book, and
+                            experience your dream vacations effortlessly.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-g2-q">Is Travator free to use?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-g2-a">Yes! Browsing destinations, using the trip planner, and getting quotes
+                            is completely free. You only pay when you book.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-g3-q">How do I create an account?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-g3-a">Click 'Book Now' and follow the simple sign-up process. You can also
+                            sign in with Google or Apple ID.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-g4-q">Which destinations do you
+                            cover?</span><span class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-g4-a">We cover 200+ destinations across Asia, Europe, Americas, Africa, and
+                            Oceania with curated local experiences.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-g5-q">Can I contact support 24/7?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-g5-a">Absolutely! Our support team is available round the clock via chat,
+                            email, and phone.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planning -->
+            <div class="faq-panel" id="panel-planning">
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-p1-q">How does the AI trip planner
+                            work?</span><span class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-p1-a">Enter your interests, budget, and dates — our AI generates a
+                            personalized itinerary with hotels, activities, and transport in seconds.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-p2-q">Can I customize a package?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-p2-a">Yes, every package is fully customizable. Swap hotels, add activities,
+                            or extend your stay with a few clicks.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-p3-q">Do you handle visas?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-p3-a">We provide visa guidance and can connect you with our partner agencies
+                            for hassle-free visa processing.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-p4-q">What about travel insurance?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-p4-a">We offer comprehensive travel insurance add-ons covering medical,
+                            cancellation, and baggage protection.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-p5-q">Can I plan group trips?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-p5-a">Absolutely! Our group trip feature lets you coordinate with friends,
+                            split costs, and vote on activities together.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payments -->
+            <div class="faq-panel" id="panel-payments">
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-pay1-q">What payment methods do you
+                            accept?</span><span class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-pay1-a">We accept UPI, credit/debit cards, net banking, wallets, and EMI
+                            options through Razorpay.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-pay2-q">Is my payment information
+                            secure?</span><span class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-pay2-a">Yes. All transactions are encrypted with 256-bit SSL and processed
+                            through PCI-DSS compliant gateways.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-pay3-q">What is the cancellation
+                            policy?</span><span class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-pay3-a">Free cancellation up to 48 hours before departure. Partial refunds
+                            apply for later cancellations depending on the package.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-pay4-q">Can I pay in installments?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-pay4-a">Yes! We offer no-cost EMI options on select credit cards for bookings
+                            above ₹15,000.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-btn"><span data-i18n="faq-pay5-q">How do refunds work?</span><span
+                            class="acc-icon">+</span></button>
+                    <div class="accordion-body">
+                        <p data-i18n="faq-pay5-a">Refunds are processed within 5–7 business days to the original payment
+                            method after approval.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ░░ NEWSLETTER STRIP ░░ -->
+    <section id="newsletter-strip">
+        <div class="newsletter-strip-inner">
+            <h3 data-i18n="nl-title">Get Travel Inspiration Weekly</h3>
+            <div class="nl-form-wrap" id="nl-form-wrap">
+                <input type="email" class="nl-input" id="nl-email" placeholder="Enter your email"
+                    data-i18n-placeholder="nl-placeholder" />
+                <button class="nl-btn" id="nl-btn" data-i18n="nl-subscribe">Subscribe</button>
+            </div>
+            <p class="nl-success" id="nl-success" data-i18n="nl-success">✓ You're on the list!</p>
+        </div>
+    </section>
+
+    <!-- ░░ LIVE CHAT BUBBLE ░░ -->
+    <div class="chat-toggle" id="chat-toggle" title="Chat with us">
+        <span class="chat-icon">💬</span>
+        <span class="chat-pulse"></span>
+    </div>
+
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <span class="chat-title">Travator Support 🤖</span>
+                <span class="chat-status"><span class="online-dot"></span> <span
+                        data-i18n="chat-online">Online</span></span>
+            </div>
+            <button class="chat-close" id="chat-close">×</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-msg bot"><span>Hi! 👋 I'm Travator's virtual assistant. How can I help you today?</span>
+            </div>
+        </div>
+        <div class="chat-input-bar">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Type a message..."
+                data-i18n-placeholder="chat-placeholder" />
+            <button class="chat-send" id="chat-send">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer id="footer" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" aria-label="Travator Home">
+                    <img src="Travatar Logo.png" alt="Travator" class="logo-img" />
+                </a>
+                <p data-i18n="footer-desc">Your trusted companion for extraordinary travel experiences. We make every
+                    journey a story worth telling.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Twitter / X">🐦</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+                    <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-company-title">Company</h4>
+                <ul>
+                    <li><a href="about.html" data-i18n="fc-about">About Us</a></li>
+                    <li><a href="#" data-i18n="fc-team">Our Team</a></li>
+                    <li><a href="#" data-i18n="fc-careers">Careers</a></li>
+                    <li><a href="#" data-i18n="fc-press">Press</a></li>
+                    <li><a href="#" data-i18n="fc-partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-services-title">Services</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fs-holiday">Holiday Packages</a></li>
+                    <li><a href="#" data-i18n="fs-hotel">Hotel Booking</a></li>
+                    <li><a href="#" data-i18n="fs-flight">Flight Booking</a></li>
+                    <li><a href="#" data-i18n="fs-visa">Visa Assistance</a></li>
+                    <li><a href="#" data-i18n="fs-insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4 data-i18n="footer-newsletter-title">Stay in the Loop</h4>
+                <p data-i18n="footer-newsletter-desc">Get exclusive deals, travel tips, and destination inspiration
+                    delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email"
+                        aria-label="Email address for newsletter" />
+                    <button type="submit" class="newsletter-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span data-i18n="newsletter-btn-text">Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <a href="#">Travator</a>. All rights reserved. Made with ❤️ for explorers.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script src="contact.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Travator</title>
+    <meta name="description" content="Sign in or create your Travator account to plan unforgettable trips." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ═══ RESET ═══ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            background: #1A202C;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+            outline: none
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            outline: none
+        }
+
+        ul {
+            list-style: none
+        }
+
+        /* ═══ TOKENS ═══ */
+        :root {
+            --bg: #1A202C;
+            --card: #252D3D;
+            --sec: #2D3748;
+            --cyan: #00D2FF;
+            --blue: #3A7BD5;
+            --mint: #4ECDC4;
+            --red: #FF6B6B;
+            --grey: #A0AEC0;
+            --white: #FFFFFF;
+            --grad: linear-gradient(135deg, #00D2FF, #3A7BD5);
+            --rad: 20px;
+            --rad-sm: 12px;
+        }
+
+        /* ═══ LAYOUT: SPLIT SCREEN ═══ */
+        .auth-wrapper {
+            display: flex;
+            min-height: 100vh
+        }
+
+        /* ─── LEFT PANEL ─── */
+        .left-panel {
+            flex: 0 0 50%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .left-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80') center/cover no-repeat;
+        }
+
+        .left-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26, 32, 44, 0.88), rgba(58, 123, 213, 0.72));
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 30px;
+            max-width: 420px
+        }
+
+        .brand-logo {
+            margin-bottom: 24px
+        }
+
+        .brand-logo svg {
+            width: 80px;
+            height: 80px
+        }
+
+        .brand-name {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 1px;
+            margin-bottom: 6px
+        }
+
+        .brand-sub {
+            font-size: 0.95rem;
+            color: var(--grey);
+            font-weight: 300;
+            margin-bottom: 40px
+        }
+
+        /* Rotating quotes */
+        .quote-carousel {
+            height: 60px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px
+        }
+
+        .quote-item {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            transform: translateY(20px);
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .quote-item.active {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* Feature chips */
+        .feature-chips {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .feature-chip {
+            border: 1px solid var(--cyan);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--cyan);
+            background: rgba(0, 210, 255, 0.06);
+            white-space: nowrap;
+        }
+
+        /* ─── RIGHT PANEL ─── */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            position: relative;
+            background: var(--bg);
+        }
+
+        .top-bar {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-link {
+            font-size: 0.88rem;
+            color: var(--cyan);
+            font-weight: 600;
+            transition: opacity .2s
+        }
+
+        .back-link:hover {
+            opacity: .75
+        }
+
+        /* Lang toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 4px;
+            background: var(--sec);
+            border-radius: 50px;
+            padding: 4px
+        }
+
+        .lang-btn {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--grey);
+            background: transparent;
+            transition: all .25s;
+        }
+
+        .lang-btn.active {
+            background: var(--grad);
+            color: var(--white)
+        }
+
+        /* ═══ AUTH CARD ═══ */
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border-radius: 24px;
+            border: 1px solid rgba(0, 210, 255, 0.15);
+            box-shadow: 0 8px 40px rgba(0, 210, 255, 0.08);
+            padding: 36px 32px;
+            position: relative;
+            transition: opacity .2s;
+        }
+
+        /* Tab Switcher */
+        .tab-bar {
+            display: flex;
+            background: var(--sec);
+            border-radius: 50px;
+            padding: 4px;
+            margin-bottom: 28px
+        }
+
+        .tab-btn {
+            flex: 1;
+            text-align: center;
+            padding: 11px 0;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--grey);
+            background: transparent;
+            transition: all .25s;
+        }
+
+        .tab-btn.active {
+            background: var(--grad);
+            color: var(--white);
+            box-shadow: 0 4px 16px rgba(0, 210, 255, 0.3)
+        }
+
+        /* Tab panels */
+        .tab-panel {
+            display: none;
+            animation: fadeUp .35s ease
+        }
+
+        .tab-panel.active {
+            display: block
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* Headings */
+        .form-heading {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .form-sub {
+            font-size: 0.85rem;
+            color: var(--grey);
+            font-weight: 300;
+            margin-bottom: 24px
+        }
+
+        /* ═══ INPUTS ═══ */
+        .field {
+            position: relative;
+            margin-bottom: 18px
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            color: var(--cyan);
+            margin-bottom: 7px
+        }
+
+        .field input {
+            width: 100%;
+            background: var(--sec);
+            border: 1px solid transparent;
+            border-radius: var(--rad-sm);
+            padding: 13px 16px;
+            color: var(--white);
+            font-size: 0.92rem;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .field input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 4px rgba(0, 210, 255, 0.15)
+        }
+
+        .field .toggle-pw {
+            position: absolute;
+            right: 14px;
+            top: 38px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: none;
+            color: var(--grey);
+            padding: 0;
+        }
+
+        /* Validation states */
+        .field.err input {
+            border-color: var(--red)
+        }
+
+        .field.ok input {
+            border-color: var(--mint)
+        }
+
+        .field .msg {
+            font-size: 0.75rem;
+            margin-top: 4px;
+            display: none
+        }
+
+        .field.err .msg {
+            display: block;
+            color: var(--red)
+        }
+
+        .field .tick {
+            position: absolute;
+            right: 14px;
+            top: 38px;
+            color: var(--mint);
+            font-size: 1.1rem;
+            display: none
+        }
+
+        .field.ok .tick {
+            display: block
+        }
+
+        .field.ok .toggle-pw {
+            right: 36px
+        }
+
+        /* ═══ REMEMBER / FORGOT ═══ */
+        .row-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--grey)
+        }
+
+        .remember input[type=checkbox] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--cyan);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: background .2s;
+            flex-shrink: 0;
+        }
+
+        .remember input[type=checkbox]:checked {
+            background: var(--cyan)
+        }
+
+        .remember input[type=checkbox]:checked::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--bg);
+        }
+
+        .forgot-link {
+            font-size: 0.85rem;
+            color: var(--cyan);
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            transition: opacity .2s
+        }
+
+        .forgot-link:hover {
+            opacity: .75
+        }
+
+        /* ═══ BUTTONS ═══ */
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            background: var(--grad);
+            box-shadow: 0 6px 24px rgba(0, 210, 255, 0.3);
+            transition: opacity .2s, transform .2s, box-shadow .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .btn-primary:hover {
+            opacity: .92;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(0, 210, 255, 0.4)
+        }
+
+        .btn-primary.loading .btn-label {
+            visibility: hidden
+        }
+
+        .btn-primary.loading .spinner {
+            display: block
+        }
+
+        .spinner {
+            display: none;
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            position: absolute;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* Shake */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            25% {
+                transform: translateX(-8px)
+            }
+
+            50% {
+                transform: translateX(8px)
+            }
+
+            75% {
+                transform: translateX(-4px)
+            }
+        }
+
+        .shake {
+            animation: shake .4s ease
+        }
+
+        /* ═══ DIVIDER ═══ */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 24px 0;
+            color: var(--grey);
+            font-size: 0.82rem
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08)
+        }
+
+        /* ═══ SOCIAL ROW ═══ */
+        .social-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 6px
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: var(--rad-sm);
+            background: var(--sec);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color .2s, background .2s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 210, 255, 0.06)
+        }
+
+        /* ═══ SOCIAL MODAL ═══ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 9000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex
+        }
+
+        .modal-box {
+            background: rgba(37, 45, 61, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 210, 255, 0.15);
+            border-radius: var(--rad);
+            padding: 40px 36px;
+            text-align: center;
+            max-width: 360px;
+            width: 90%;
+            animation: fadeUp .3s ease;
+        }
+
+        .modal-box .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 14px
+        }
+
+        .modal-box h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .modal-box p {
+            font-size: 0.88rem;
+            color: var(--grey);
+            line-height: 1.5
+        }
+
+        /* ═══ PWD METER ═══ */
+        .pwd-meter {
+            display: flex;
+            gap: 6px;
+            margin: -10px 0 18px
+        }
+
+        .meter-seg {
+            flex: 1;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: background .3s
+        }
+
+        .meter-seg.s1 {
+            background: var(--red)
+        }
+
+        .meter-seg.s2 {
+            background: #F6AD55
+        }
+
+        .meter-seg.s3 {
+            background: var(--cyan)
+        }
+
+        .meter-seg.s4 {
+            background: var(--mint)
+        }
+
+        /* ═══ TERMS ═══ */
+        .terms-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 22px;
+            font-size: 0.82rem;
+            color: var(--grey)
+        }
+
+        .terms-row a {
+            color: var(--cyan);
+            font-weight: 600
+        }
+
+        .terms-row input[type=checkbox] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--cyan);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: background .2s;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .terms-row input[type=checkbox]:checked {
+            background: var(--cyan)
+        }
+
+        .terms-row input[type=checkbox]:checked::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--bg);
+        }
+
+        /* ═══ FORGOT PWD PANEL ═══ */
+        .forgot-panel {
+            display: none;
+            animation: fadeUp .35s ease
+        }
+
+        .forgot-panel.active {
+            display: block
+        }
+
+        .forgot-back {
+            font-size: 0.85rem;
+            color: var(--cyan);
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .reset-success {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+            animation: fadeUp .4s ease
+        }
+
+        .reset-success.show {
+            display: block
+        }
+
+        .reset-success .big-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 12px
+        }
+
+        .reset-success p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--mint)
+        }
+
+        /* ═══ TOAST ═══ */
+        .toast {
+            position: fixed;
+            top: 28px;
+            right: 28px;
+            background: var(--card);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: var(--rad-sm);
+            padding: 16px 28px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--white);
+            z-index: 10000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            transform: translateX(120%);
+            transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .toast.show {
+            transform: translateX(0)
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--mint)
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--red)
+        }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media(max-width:900px) {
+            .left-panel {
+                display: none
+            }
+
+            .right-panel {
+                min-height: 100vh
+            }
+
+            .auth-card {
+                max-width: 100%
+            }
+        }
+
+        @media(max-width:480px) {
+            .auth-card {
+                padding: 28px 20px;
+                border-radius: var(--rad)
+            }
+
+            .social-row {
+                gap: 8px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+
+        <!-- ════ LEFT PANEL ════ -->
+        <div class="left-panel">
+            <div class="left-bg"></div>
+            <div class="left-overlay"></div>
+            <div class="left-content">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="g1" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00D2FF" />
+                                <stop offset="1" stop-color="#3A7BD5" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M40 12L12 60h16l12-24 12 24h16L40 12z" stroke="url(#g1)" stroke-width="3" fill="none"
+                            stroke-linejoin="round" />
+                        <path d="M22 52c6-8 14-12 18-12s12 4 18 12" stroke="url(#g1)" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" />
+                        <circle cx="40" cy="28" r="4" fill="url(#g1)" opacity="0.7" />
+                    </svg>
+                </div>
+                <h1 class="brand-name">Travator</h1>
+                <p class="brand-sub" data-i18n="brand-sub">Design Your Escape</p>
+
+                <div class="quote-carousel" id="quoteCarousel">
+                    <p class="quote-item active" data-i18n="q1">"The world is a book and those who do not travel read
+                        only one page."</p>
+                    <p class="quote-item" data-i18n="q2">"Travel makes one modest — you see what a tiny place you occupy
+                        in the world."</p>
+                    <p class="quote-item" data-i18n="q3">"Life is short and the world is wide — explore it with
+                        Travator."</p>
+                </div>
+
+                <div class="feature-chips">
+                    <span class="feature-chip" data-i18n="chip1">🌍 200+ Destinations</span>
+                    <span class="feature-chip" data-i18n="chip2">🤖 AI Trip Planner</span>
+                    <span class="feature-chip" data-i18n="chip3">💰 Best Prices</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════ RIGHT PANEL ════ -->
+        <div class="right-panel">
+            <div class="top-bar">
+                <a href="index.html" class="back-link" data-i18n="back">← Back to Home</a>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+                    <button class="lang-btn" id="btn-mr" onclick="setLang('mr')">मराठी</button>
+                </div>
+            </div>
+
+            <div class="auth-card" id="authCard">
+
+                <!-- Tab Switcher -->
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="login" id="tabLogin" data-i18n="tab-login">Login</button>
+                    <button class="tab-btn" data-tab="signup" id="tabSignup" data-i18n="tab-signup">Sign Up</button>
+                </div>
+
+                <!-- ───── LOGIN TAB ───── -->
+                <div class="tab-panel active" id="panel-login">
+                    <h2 class="form-heading" data-i18n="login-heading">Welcome back 👋</h2>
+                    <p class="form-sub" data-i18n="login-sub">Sign in to continue your adventure</p>
+
+                    <form id="loginForm" novalidate>
+                        <div class="field" id="lf-email">
+                            <label data-i18n="lbl-email">Email</label>
+                            <input type="email" id="loginEmail" autocomplete="email" />
+                            <span class="msg" data-i18n="err-email">Enter a valid email</span>
+                            <span class="tick">✓</span>
+                        </div>
+                        <div class="field" id="lf-pwd">
+                            <label data-i18n="lbl-pwd">Password</label>
+                            <input type="password" id="loginPwd" autocomplete="current-password" />
+                            <button type="button" class="toggle-pw" data-target="loginPwd">👁️</button>
+                            <span class="msg" data-i18n="err-pwd">Password must be at least 6 characters</span>
+                            <span class="tick">✓</span>
+                        </div>
+
+                        <div class="row-between">
+                            <label class="remember"><input type="checkbox" id="rememberMe" /><span
+                                    data-i18n="remember">Remember me</span></label>
+                            <button type="button" class="forgot-link" id="forgotBtn" data-i18n="forgot">Forgot
+                                Password?</button>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="loginBtn">
+                            <span class="btn-label" data-i18n="btn-login">Sign In</span><span class="spinner"></span>
+                        </button>
+                    </form>
+
+                    <div class="divider"><span data-i18n="or">or continue with</span></div>
+                    <div class="social-row">
+                        <button class="social-btn" data-social="Google" title="Google">
+                            <svg width="20" height="20" viewBox="0 0 48 48">
+                                <path fill="#FFC107"
+                                    d="M43.6 20.1H42V20H24v8h11.3C33.6 33.5 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C33.9 5.5 29.2 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z" />
+                                <path fill="#FF3D00"
+                                    d="M6.3 14.7l6.6 4.8C14.5 15.5 18.8 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C33.9 5.5 29.2 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                                <path fill="#4CAF50"
+                                    d="M24 44c5 0 9.6-1.6 13.2-4.5L31 34.6c-2 1.5-4.5 2.4-7 2.4-5.1 0-9.5-3.4-11.1-8.1l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+                                <path fill="#1976D2"
+                                    d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.2 4.8C36.9 38.9 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
+                            </svg>
+                        </button>
+                        <button class="social-btn" data-social="Apple" title="Apple">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.52-3.23 0-1.44.64-2.2.45-3.06-.4C3.79 16.17 4.36 9.04 8.87 8.76c1.27.07 2.15.72 2.91.76.98-.2 1.92-.77 2.97-.7 1.26.1 2.2.6 2.82 1.5-2.59 1.53-1.97 4.9.27 5.83-.55 1.42-1.27 2.83-2.79 4.13zM12.05 8.67c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+                            </svg>
+                        </button>
+                        <button class="social-btn" data-social="Facebook" title="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+                                <path
+                                    d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.12 11.93v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.79v8.44C19.61 23.08 24 18.09 24 12.07z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ───── SIGN UP TAB ───── -->
+                <div class="tab-panel" id="panel-signup">
+                    <h2 class="form-heading" data-i18n="signup-heading">Create your account 🌍</h2>
+                    <p class="form-sub" data-i18n="signup-sub">Start planning your dream trip today</p>
+
+                    <form id="signupForm" novalidate>
+                        <div class="field" id="sf-name">
+                            <label data-i18n="lbl-name">Full Name</label>
+                            <input type="text" id="signupName" />
+                            <span class="msg" data-i18n="err-name">Enter your full name (first & last)</span>
+                            <span class="tick">✓</span>
+                        </div>
+                        <div class="field" id="sf-email">
+                            <label data-i18n="lbl-email">Email</label>
+                            <input type="email" id="signupEmail" />
+                            <span class="msg" data-i18n="err-email">Enter a valid email</span>
+                            <span class="tick">✓</span>
+                        </div>
+                        <div class="field" id="sf-pwd">
+                            <label data-i18n="lbl-pwd">Password</label>
+                            <input type="password" id="signupPwd" />
+                            <button type="button" class="toggle-pw" data-target="signupPwd">👁️</button>
+                            <span class="msg" data-i18n="err-pwd-strong">Min 8 chars with at least 1 number</span>
+                            <span class="tick">✓</span>
+                        </div>
+                        <div class="pwd-meter" id="pwdMeter">
+                            <div class="meter-seg"></div>
+                            <div class="meter-seg"></div>
+                            <div class="meter-seg"></div>
+                            <div class="meter-seg"></div>
+                        </div>
+                        <div class="field" id="sf-cpwd">
+                            <label data-i18n="lbl-cpwd">Confirm Password</label>
+                            <input type="password" id="signupCpwd" />
+                            <button type="button" class="toggle-pw" data-target="signupCpwd">👁️</button>
+                            <span class="msg" data-i18n="err-cpwd">Passwords do not match</span>
+                            <span class="tick">✓</span>
+                        </div>
+                        <div class="field" id="sf-phone">
+                            <label data-i18n="lbl-phone">Phone</label>
+                            <input type="tel" id="signupPhone" maxlength="10" />
+                            <span class="msg" data-i18n="err-phone">Enter a valid 10-digit number</span>
+                            <span class="tick">✓</span>
+                        </div>
+
+                        <div class="terms-row">
+                            <input type="checkbox" id="termsCheck" />
+                            <span><span data-i18n="terms-text">I agree to the</span> <a href="#"
+                                    data-i18n="terms-link">Terms & Conditions</a></span>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="signupBtn">
+                            <span class="btn-label" data-i18n="btn-signup">Create Account</span><span
+                                class="spinner"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ───── FORGOT PWD PANEL ───── -->
+                <div class="forgot-panel" id="forgotPanel">
+                    <button class="forgot-back" id="forgotBack" data-i18n="forgot-back">← Back to Login</button>
+                    <h2 class="form-heading" data-i18n="forgot-heading">Reset Password</h2>
+                    <p class="form-sub" data-i18n="forgot-sub">Enter your email and we'll send a reset link</p>
+                    <div id="resetFormWrap">
+                        <div class="field" id="rf-email">
+                            <label data-i18n="lbl-email">Email</label>
+                            <input type="email" id="resetEmail" />
+                            <span class="msg" data-i18n="err-email">Enter a valid email</span>
+                            <span class="tick">✓</span>
+                        </div>
+                        <button type="button" class="btn-primary" id="resetBtn">
+                            <span class="btn-label" data-i18n="btn-reset">Send Reset Link</span><span
+                                class="spinner"></span>
+                        </button>
+                    </div>
+                    <div class="reset-success" id="resetSuccess">
+                        <div class="big-emoji">📧</div>
+                        <p data-i18n="reset-ok">Check your inbox!</p>
+                    </div>
+                </div>
+
+            </div><!-- /auth-card -->
+        </div><!-- /right-panel -->
+    </div><!-- /auth-wrapper -->
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Social Modal -->
+    <div class="modal-overlay" id="socialModal">
+        <div class="modal-box">
+            <div class="emoji">🚀</div>
+            <h3 data-i18n="modal-title">Coming Soon!</h3>
+            <p data-i18n="modal-desc">Social login is coming soon. Stay tuned for Google, Apple, and Facebook sign-in!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        /* ═══════════════════════════════════════════════════════════════
+           Login / Auth — Travator
+           ═══════════════════════════════════════════════════════════════ */
+
+        /* ─── 1. BILINGUAL STRINGS ─── */
+        const strings = {
+            en: {
+                'back': '← Back to Home', 'tab-login': 'Login', 'tab-signup': 'Sign Up',
+                'login-heading': 'Welcome back 👋', 'login-sub': 'Sign in to continue your adventure',
+                'signup-heading': 'Create your account 🌍', 'signup-sub': 'Start planning your dream trip today',
+                'lbl-email': 'Email', 'lbl-pwd': 'Password', 'lbl-name': 'Full Name',
+                'lbl-cpwd': 'Confirm Password', 'lbl-phone': 'Phone',
+                'err-email': 'Enter a valid email', 'err-pwd': 'Password must be at least 6 characters',
+                'err-pwd-strong': 'Min 8 chars with at least 1 number', 'err-cpwd': 'Passwords do not match',
+                'err-name': 'Enter your full name (first & last)', 'err-phone': 'Enter a valid 10-digit number',
+                'remember': 'Remember me', 'forgot': 'Forgot Password?', 'btn-login': 'Sign In',
+                'btn-signup': 'Create Account', 'or': 'or continue with',
+                'terms-text': 'I agree to the', 'terms-link': 'Terms & Conditions',
+                'forgot-heading': 'Reset Password', 'forgot-sub': 'Enter your email and we\'ll send a reset link',
+                'forgot-back': '← Back to Login', 'btn-reset': 'Send Reset Link', 'reset-ok': 'Check your inbox!',
+                'modal-title': 'Coming Soon!', 'modal-desc': 'Social login is coming soon. Stay tuned for Google, Apple, and Facebook sign-in!',
+                'brand-sub': 'Design Your Escape',
+                'q1': '"The world is a book and those who do not travel read only one page."',
+                'q2': '"Travel makes one modest — you see what a tiny place you occupy in the world."',
+                'q3': '"Life is short and the world is wide — explore it with Travator."',
+                'chip1': '🌍 200+ Destinations', 'chip2': '🤖 AI Trip Planner', 'chip3': '💰 Best Prices',
+            },
+            mr: {
+                'back': '← मुखपृष्ठावर परत', 'tab-login': 'लॉगिन', 'tab-signup': 'साइन अप',
+                'login-heading': 'पुन्हा स्वागत 👋', 'login-sub': 'तुमच्या साहसात सुरू ठेवण्यासाठी साइन इन करा',
+                'signup-heading': 'तुमचे खाते तयार करा 🌍', 'signup-sub': 'आजच तुमच्या स्वप्नातील प्रवासाचे नियोजन सुरू करा',
+                'lbl-email': 'ईमेल', 'lbl-pwd': 'पासवर्ड', 'lbl-name': 'पूर्ण नाव',
+                'lbl-cpwd': 'पासवर्ड पुष्टी करा', 'lbl-phone': 'फोन',
+                'err-email': 'वैध ईमेल प्रविष्ट करा', 'err-pwd': 'पासवर्ड किमान ६ अक्षरांचा असावा',
+                'err-pwd-strong': 'किमान ८ अक्षरे आणि १ अंक', 'err-cpwd': 'पासवर्ड जुळत नाहीत',
+                'err-name': 'पूर्ण नाव प्रविष्ट करा (पहिले आणि शेवटचे)', 'err-phone': 'वैध १० अंकी क्रमांक प्रविष्ट करा',
+                'remember': 'लक्षात ठेवा', 'forgot': 'पासवर्ड विसरलात?', 'btn-login': 'साइन इन',
+                'btn-signup': 'खाते तयार करा', 'or': 'किंवा यासह सुरू ठेवा',
+                'terms-text': 'मी मान्य करतो', 'terms-link': 'अटी व शर्ती',
+                'forgot-heading': 'पासवर्ड रीसेट', 'forgot-sub': 'तुमचा ईमेल प्रविष्ट करा, आम्ही रीसेट लिंक पाठवू',
+                'forgot-back': '← लॉगिनवर परत', 'btn-reset': 'रीसेट लिंक पाठवा', 'reset-ok': 'तुमचा इनबॉक्स तपासा!',
+                'modal-title': 'लवकरच येत आहे!', 'modal-desc': 'सोशल लॉगिन लवकरच येत आहे. Google, Apple आणि Facebook साइन-इनसाठी संपर्कात राहा!',
+                'brand-sub': 'तुमचा प्रवास डिझाइन करा',
+                'q1': '"जग एक पुस्तक आहे आणि जे प्रवास करत नाहीत ते फक्त एक पान वाचतात."',
+                'q2': '"प्रवास माणसाला नम्र बनवतो — तुम्ही जगात किती लहान जागा व्यापता ते दिसते."',
+                'q3': '"आयुष्य छोटे आहे आणि जग विशाल — Travator सोबत शोधा."',
+                'chip1': '🌍 २००+ गंतव्ये', 'chip2': '🤖 AI ट्रिप प्लॅनर', 'chip3': '💰 सर्वोत्तम किंमती',
+            }
+        };
+
+        let currentLang = 'en';
+
+        function applyTranslations(lang) {
+            const t = strings[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (t[k] !== undefined) el.textContent = t[k];
+            });
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
+        }
+
+        window.setLang = function (lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+            document.body.style.transition = 'opacity .2s'; document.body.style.opacity = '0';
+            setTimeout(() => { applyTranslations(lang); document.body.style.opacity = '1' }, 200);
+        };
+
+
+        /* ─── 2. TABS & HASH ROUTING ─── */
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const panels = { login: document.getElementById('panel-login'), signup: document.getElementById('panel-signup') };
+        const forgotPanel = document.getElementById('forgotPanel');
+
+        function switchTab(tab) {
+            tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+            Object.keys(panels).forEach(k => { panels[k].classList.toggle('active', k === tab) });
+            forgotPanel.classList.remove('active');
+            location.hash = tab;
+        }
+
+        tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+        /* Hash on load */
+        (function () {
+            const h = location.hash.replace('#', '');
+            if (h === 'signup') switchTab('signup'); else switchTab('login');
+        })();
+
+
+        /* ─── 3. PASSWORD TOGGLES ─── */
+        document.querySelectorAll('.toggle-pw').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const inp = document.getElementById(btn.dataset.target);
+                const show = inp.type === 'password';
+                inp.type = show ? 'text' : 'password';
+                btn.textContent = show ? '🙈' : '👁️';
+            });
+        });
+
+
+        /* ─── 4. VALIDATION HELPERS ─── */
+        function setErr(id) { const f = document.getElementById(id); f.classList.add('err'); f.classList.remove('ok') }
+        function setOk(id) { const f = document.getElementById(id); f.classList.remove('err'); f.classList.add('ok') }
+        function clr(id) { const f = document.getElementById(id); f.classList.remove('err', 'ok') }
+
+        function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) }
+
+
+        /* ─── 5. LOGIN FORM ─── */
+        (function () {
+            const form = document.getElementById('loginForm');
+            const emailIn = document.getElementById('loginEmail');
+            const pwdIn = document.getElementById('loginPwd');
+
+            /* Pre-fill email */
+            const saved = localStorage.getItem('rememberEmail');
+            if (saved) { emailIn.value = saved; document.getElementById('rememberMe').checked = true }
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                let ok = true;
+                if (!validEmail(emailIn.value)) { setErr('lf-email'); ok = false } else { setOk('lf-email') }
+                if (pwdIn.value.length < 6) { setErr('lf-pwd'); ok = false } else { setOk('lf-pwd') }
+                if (!ok) return;
+
+                /* Remember me */
+                if (document.getElementById('rememberMe').checked) localStorage.setItem('rememberEmail', emailIn.value);
+                else localStorage.removeItem('rememberEmail');
+
+                /* Auth sim */
+                const btn = document.getElementById('loginBtn');
+                btn.classList.add('loading'); btn.disabled = true;
+                setTimeout(() => {
+                    const users = JSON.parse(localStorage.getItem('travator_users') || '[]');
+                    const user = users.find(u => u.email === emailIn.value && u.password === pwdIn.value);
+                    btn.classList.remove('loading'); btn.disabled = false;
+                    if (user) {
+                        localStorage.setItem('travator_user', JSON.stringify({ loggedIn: true, name: user.name, email: user.email }));
+                        showToast('Welcome back, ' + user.name + '! ✨', 'success');
+                        setTimeout(() => window.location.href = 'index.html', 1500);
+                    } else {
+                        setErr('lf-email'); setErr('lf-pwd');
+                        showToast('No account found. Check credentials or sign up.', 'error');
+                    }
+                }, 1200);
+            });
+        })();
+
+
+        /* ─── 6. SIGN UP FORM + PWD METER ─── */
+        (function () {
+            const form = document.getElementById('signupForm');
+            const nameIn = document.getElementById('signupName');
+            const emailIn = document.getElementById('signupEmail');
+            const pwdIn = document.getElementById('signupPwd');
+            const cpwdIn = document.getElementById('signupCpwd');
+            const phoneIn = document.getElementById('signupPhone');
+            const termsCheck = document.getElementById('termsCheck');
+            const btn = document.getElementById('signupBtn');
+
+            /* Password meter */
+            const segs = document.querySelectorAll('#pwdMeter .meter-seg');
+            pwdIn.addEventListener('input', () => {
+                const v = pwdIn.value; let s = 0;
+                if (v.length >= 8) s++; if (/[A-Z]/.test(v)) s++; if (/[0-9]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+                const cls = ['', 's1', 's2', 's3', 's4'];
+                segs.forEach((seg, i) => { seg.className = 'meter-seg'; if (i < s) seg.classList.add(cls[s]) });
+            });
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                let ok = true;
+                const name = nameIn.value.trim();
+                if (name.split(/\s+/).length < 2) { setErr('sf-name'); ok = false } else { setOk('sf-name') }
+                if (!validEmail(emailIn.value)) { setErr('sf-email'); ok = false } else { setOk('sf-email') }
+                if (pwdIn.value.length < 8 || !/[0-9]/.test(pwdIn.value)) { setErr('sf-pwd'); ok = false } else { setOk('sf-pwd') }
+                if (cpwdIn.value !== pwdIn.value || !cpwdIn.value) { setErr('sf-cpwd'); ok = false } else { setOk('sf-cpwd') }
+                if (phoneIn.value && !/^\d{10}$/.test(phoneIn.value)) { setErr('sf-phone'); ok = false } else if (phoneIn.value) { setOk('sf-phone') }
+
+                if (!termsCheck.checked) { btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 500); return }
+                if (!ok) return;
+
+                btn.classList.add('loading'); btn.disabled = true;
+                setTimeout(() => {
+                    const users = JSON.parse(localStorage.getItem('travator_users') || '[]');
+                    users.push({ name, email: emailIn.value, password: pwdIn.value, phone: phoneIn.value });
+                    localStorage.setItem('travator_users', JSON.stringify(users));
+                    localStorage.setItem('travator_user', JSON.stringify({ loggedIn: true, name, email: emailIn.value }));
+                    btn.classList.remove('loading'); btn.disabled = false;
+                    showToast('Account created! 🎉', 'success');
+                    setTimeout(() => window.location.href = 'index.html', 1500);
+                }, 1200);
+            });
+        })();
+
+
+        /* ─── 7. FORGOT PWD FLOW ─── */
+        (function () {
+            const forgotBtn = document.getElementById('forgotBtn');
+            const forgotBack = document.getElementById('forgotBack');
+            const resetBtn = document.getElementById('resetBtn');
+            const resetEmail = document.getElementById('resetEmail');
+            const resetFormWrap = document.getElementById('resetFormWrap');
+            const resetSuccess = document.getElementById('resetSuccess');
+
+            forgotBtn.addEventListener('click', () => {
+                panels.login.classList.remove('active');
+                panels.signup.classList.remove('active');
+                forgotPanel.classList.add('active');
+                tabBtns.forEach(b => b.classList.remove('active'));
+            });
+
+            forgotBack.addEventListener('click', () => {
+                forgotPanel.classList.remove('active');
+                switchTab('login');
+                resetFormWrap.style.display = 'block'; resetSuccess.classList.remove('show');
+            });
+
+            resetBtn.addEventListener('click', () => {
+                if (!validEmail(resetEmail.value)) { setErr('rf-email'); return }
+                setOk('rf-email');
+                resetBtn.classList.add('loading'); resetBtn.disabled = true;
+                setTimeout(() => {
+                    resetBtn.classList.remove('loading'); resetBtn.disabled = false;
+                    resetFormWrap.style.display = 'none';
+                    resetSuccess.classList.add('show');
+                }, 1500);
+            });
+        })();
+
+
+        /* ─── 8. SOCIAL MODAL ─── */
+        (function () {
+            const modal = document.getElementById('socialModal');
+            document.querySelectorAll('.social-btn').forEach(btn => {
+                btn.addEventListener('click', () => modal.classList.add('show'));
+            });
+            modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show') });
+        })();
+
+
+        /* ─── 9. TOAST ─── */
+        function showToast(msg, type) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.className = 'toast ' + type + ' show';
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+
+        /* ─── 10. ROTATING QUOTES ─── */
+        (function () {
+            const items = document.querySelectorAll('.quote-item');
+            let idx = 0;
+            setInterval(() => {
+                items[idx].classList.remove('active');
+                idx = (idx + 1) % items.length;
+                items[idx].classList.add('active');
+            }, 4000);
+        })();
+
+
+        /* ─── INIT ─── */
+        applyTranslations('en');
+    </script>
+</body>
+
+</html>

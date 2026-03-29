@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Destinations — Travator</title>
+    <meta name="description"
+        content="Filter and explore 200+ travel destinations on Travator. Search by interest, budget, weather and season." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="destinations.css" />
+</head>
+
+<body>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation"></nav>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="dest-hero">
+        <div class="dest-hero-bg"></div>
+        <div class="dest-hero-overlay"></div>
+        <div class="dest-hero-content">
+            <h1 data-i18n="p2-hero-title">Explore Destinations</h1>
+            <p data-i18n="p2-hero-sub">Filter by what matters to you</p>
+        </div>
+    </section>
+
+    <!-- ░░ MAIN EXPLORER ░░ -->
+    <div class="explorer-wrap">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="filter-sidebar" aria-label="Destination filters">
+            <p class="sidebar-title" data-i18n="p2-filter">Filter</p>
+
+            <!-- Interests -->
+            <div class="filter-section">
+                <span class="filter-section-label" data-i18n="p2-interests">Interests</span>
+                <label class="check-item"><input type="checkbox" id="f-beach" value="Beach" /><span
+                        class="custom-check"></span>🏖️ Beach</label>
+                <label class="check-item"><input type="checkbox" id="f-mountain" value="Mountain" /><span
+                        class="custom-check"></span>🏔️ Mountain</label>
+                <label class="check-item"><input type="checkbox" id="f-city" value="City" /><span
+                        class="custom-check"></span>🏙️ City</label>
+                <label class="check-item"><input type="checkbox" id="f-culture" value="Culture" /><span
+                        class="custom-check"></span>🎭 Culture</label>
+                <label class="check-item"><input type="checkbox" id="f-adventure" value="Adventure" /><span
+                        class="custom-check"></span>🧗 Adventure</label>
+                <label class="check-item"><input type="checkbox" id="f-wildlife" value="Wildlife" /><span
+                        class="custom-check"></span>🦁 Wildlife</label>
+            </div>
+
+            <!-- Budget Dual Slider -->
+            <div class="filter-section">
+                <span class="filter-section-label" data-i18n="p2-budget">Budget</span>
+                <div class="budget-range">
+                    <div class="range-wrap"
+                        style="position:relative;height:4px;background:rgba(0,210,255,0.15);border-radius:4px;margin:24px 0 10px;">
+                        <div id="range-fill"
+                            style="position:absolute;height:100%;background:#00D2FF;border-radius:4px;"></div>
+                        <input type="range" id="budget-min" class="range-input" min="10" max="500" value="10"
+                            step="5" />
+                        <input type="range" id="budget-max" class="range-input" min="10" max="500" value="500"
+                            step="5" />
+                    </div>
+                    <div class="range-labels">
+                        <span>₹10k</span><span>₹5L</span>
+                    </div>
+                    <div class="range-selected" id="budget-display">₹10k – ₹5L</div>
+                </div>
+            </div>
+
+            <!-- Weather -->
+            <div class="filter-section">
+                <span class="filter-section-label" data-i18n="p2-weather">Weather</span>
+                <label class="radio-item"><input type="radio" name="weather" value="" checked /><span
+                        class="custom-radio"></span><span data-i18n="p2-any">Any</span></label>
+                <label class="radio-item"><input type="radio" name="weather" value="Sunny" /><span
+                        class="custom-radio"></span>☀️ <span data-i18n="p2-sunny">Sunny</span></label>
+                <label class="radio-item"><input type="radio" name="weather" value="Cold" /><span
+                        class="custom-radio"></span>❄️ <span data-i18n="p2-cold">Cold</span></label>
+                <label class="radio-item"><input type="radio" name="weather" value="Rainy" /><span
+                        class="custom-radio"></span>🌧️ <span data-i18n="p2-rainy">Rainy</span></label>
+                <label class="radio-item"><input type="radio" name="weather" value="Mild" /><span
+                        class="custom-radio"></span>🌤️ <span data-i18n="p2-mild">Mild</span></label>
+            </div>
+
+            <!-- Seasons -->
+            <div class="filter-section">
+                <span class="filter-section-label" data-i18n="p2-seasons">Season</span>
+                <label class="check-item"><input type="checkbox" value="Summer" /><span
+                        class="custom-check"></span><span data-i18n="p2-summer">Summer</span></label>
+                <label class="check-item"><input type="checkbox" value="Winter" /><span
+                        class="custom-check"></span><span data-i18n="p2-winter">Winter</span></label>
+                <label class="check-item"><input type="checkbox" value="Monsoon" /><span
+                        class="custom-check"></span><span data-i18n="p2-monsoon">Monsoon</span></label>
+                <label class="check-item"><input type="checkbox" value="Spring" /><span
+                        class="custom-check"></span><span data-i18n="p2-spring">Spring</span></label>
+            </div>
+
+            <button class="apply-btn" id="apply-btn" data-i18n="p2-apply">Apply Filters</button>
+            <button class="reset-link" id="reset-btn" data-i18n="p2-reset">Reset</button>
+        </aside>
+
+        <!-- RIGHT RESULTS -->
+        <div class="results-area">
+            <div class="topbar">
+                <p class="result-count" id="result-count">Showing <span id="count-num">12</span> destinations</p>
+                <select class="sort-select" id="sort-select" aria-label="Sort destinations">
+                    <option value="popularity" data-i18n="p2-sort-pop">Popularity</option>
+                    <option value="price-asc" data-i18n="p2-sort-price">Price ↑</option>
+                    <option value="rating" data-i18n="p2-sort-rating">Rating</option>
+                </select>
+                <input type="text" class="search-input" id="search-input" placeholder="Search…"
+                    aria-label="Search destinations" />
+            </div>
+
+            <div class="cards-grid" id="cards-grid">
+                <!-- Injected by JS -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-emoji">🗺️</div>
+                    <h3 data-i18n="p2-no-results">No destinations found</h3>
+                    <p data-i18n="p2-no-results-sub">Try adjusting your filters or search term.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer id="footer" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" aria-label="Travator Home">
+                    <img src="Travatar Logo.png" alt="Travator" class="logo-img" />
+                </a>
+                <p data-i18n="footer-desc">Your trusted companion for extraordinary travel experiences. We make every
+                    journey a story worth telling.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+                    <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-company-title">Company</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fc-about">About Us</a></li>
+                    <li><a href="#" data-i18n="fc-team">Our Team</a></li>
+                    <li><a href="#" data-i18n="fc-careers">Careers</a></li>
+                    <li><a href="#" data-i18n="fc-press">Press</a></li>
+                    <li><a href="#" data-i18n="fc-partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-services-title">Services</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fs-holiday">Holiday Packages</a></li>
+                    <li><a href="#" data-i18n="fs-hotel">Hotel Booking</a></li>
+                    <li><a href="#" data-i18n="fs-flight">Flight Booking</a></li>
+                    <li><a href="#" data-i18n="fs-visa">Visa Assistance</a></li>
+                    <li><a href="#" data-i18n="fs-insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4 data-i18n="footer-newsletter-title">Stay in the Loop</h4>
+                <p data-i18n="footer-newsletter-desc">Get exclusive deals, travel tips, and destination inspiration
+                    delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email"
+                        aria-label="Newsletter email" />
+                    <button type="submit" class="newsletter-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span data-i18n="newsletter-btn-text">Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <a href="index.html">Travator</a>. All rights reserved. Made with ❤️ for explorers.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script>
+        /* ================================================================
+           TRAVATOR — destinations.js (inline)
+        ================================================================ */
+
+        /* ── Translations ── */
+        const strings = {
+            en: {
+                'nav-home': 'Home', 'nav-destinations': 'Destinations', 'nav-packages': 'Packages',
+                'nav-hotels': 'Hotels', 'nav-blog': 'Blog', 'nav-contact': 'Contact', 'nav-book-now': 'Book Now',
+                'p2-hero-title': 'Explore Destinations', 'p2-hero-sub': 'Filter by what matters to you',
+                'p2-filter': 'Filter', 'p2-interests': 'Interests', 'p2-budget': 'Budget',
+                'p2-weather': 'Weather', 'p2-seasons': 'Season',
+                'p2-any': 'Any', 'p2-sunny': 'Sunny', 'p2-cold': 'Cold', 'p2-rainy': 'Rainy', 'p2-mild': 'Mild',
+                'p2-summer': 'Summer', 'p2-winter': 'Winter', 'p2-monsoon': 'Monsoon', 'p2-spring': 'Spring',
+                'p2-apply': 'Apply Filters', 'p2-reset': 'Reset',
+                'p2-sort-pop': 'Popularity', 'p2-sort-price': 'Price ↑', 'p2-sort-rating': 'Rating',
+                'p2-no-results': 'No destinations found', 'p2-no-results-sub': 'Try adjusting your filters or search term.',
+                'p2-plan': 'Plan Trip →',
+                'footer-desc': 'Your trusted companion for extraordinary travel experiences. We make every journey a story worth telling.',
+                'footer-company-title': 'Company', 'footer-services-title': 'Services',
+                'footer-newsletter-title': 'Stay in the Loop',
+                'footer-newsletter-desc': 'Get exclusive deals, travel tips, and destination inspiration delivered to your inbox.',
+                'newsletter-btn-text': 'Subscribe',
+                'fc-about': 'About Us', 'fc-team': 'Our Team', 'fc-careers': 'Careers', 'fc-press': 'Press', 'fc-partners': 'Partners',
+                'fs-holiday': 'Holiday Packages', 'fs-hotel': 'Hotel Booking', 'fs-flight': 'Flight Booking',
+                'fs-visa': 'Visa Assistance', 'fs-insurance': 'Travel Insurance',
+            },
+            mr: {
+                'nav-home': 'मुखपृष्ठ', 'nav-destinations': 'गंतव्ये', 'nav-packages': 'पॅकेजेस',
+                'nav-hotels': 'हॉटेल्स', 'nav-blog': 'ब्लॉग', 'nav-contact': 'संपर्क', 'nav-book-now': 'आत्ताच बुक करा',
+                'p2-hero-title': 'गंतव्ये शोधा', 'p2-hero-sub': 'तुम्हाला महत्त्वाचे ते निवडा',
+                'p2-filter': 'फिल्टर', 'p2-interests': 'आवडीनिवडी', 'p2-budget': 'बजेट',
+                'p2-weather': 'हवामान', 'p2-seasons': 'हंगाम',
+                'p2-any': 'कोणतेही', 'p2-sunny': 'उन्हाळी', 'p2-cold': 'थंड', 'p2-rainy': 'पावसाळी', 'p2-mild': 'सौम्य',
+                'p2-summer': 'उन्हाळा', 'p2-winter': 'हिवाळा', 'p2-monsoon': 'पावसाळा', 'p2-spring': 'वसंत',
+                'p2-apply': 'फिल्टर लागू करा', 'p2-reset': 'रीसेट',
+                'p2-sort-pop': 'लोकप्रियता', 'p2-sort-price': 'किंमत ↑', 'p2-sort-rating': 'रेटिंग',
+                'p2-no-results': 'कोणतेही गंतव्य सापडले नाही', 'p2-no-results-sub': 'फिल्टर किंवा शोध बदलून पहा.',
+                'p2-plan': 'सहल आखा →',
+                'footer-desc': 'असाधारण प्रवास अनुभवांसाठी तुमचा विश्वासू साथीदार.',
+                'footer-company-title': 'कंपनी', 'footer-services-title': 'सेवा',
+                'footer-newsletter-title': 'माहितीत राहा',
+                'footer-newsletter-desc': 'एक्स्क्लुझिव्ह डील, प्रवास टिप्स इनबॉक्समध्ये मिळवा.',
+                'newsletter-btn-text': 'सदस्यता घ्या',
+                'fc-about': 'आमच्याबद्दल', 'fc-team': 'आमची टीम', 'fc-careers': 'करिअर', 'fc-press': 'प्रेस', 'fc-partners': 'भागीदार',
+                'fs-holiday': 'सुट्टी पॅकेजेस', 'fs-hotel': 'हॉटेल बुकिंग', 'fs-flight': 'विमान बुकिंग',
+                'fs-visa': 'व्हिसा सहाय्य', 'fs-insurance': 'प्रवास विमा',
+            }
+        };
+
+        let currentLang = 'en';
+        function applyTranslations(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (strings[lang][k] !== undefined) el.textContent = strings[lang][k];
+            });
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
+            document.getElementById('btn-en').setAttribute('aria-pressed', String(lang === 'en'));
+            document.getElementById('btn-mr').setAttribute('aria-pressed', String(lang === 'mr'));
+            document.documentElement.lang = lang === 'mr' ? 'mr' : 'en';
+            /* Re-render cards to pick up translated button text */
+            renderCards(getFiltered());
+        }
+        function setLang(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+            document.body.style.transition = 'opacity 0.15s ease';
+            document.body.style.opacity = '0';
+            setTimeout(() => { applyTranslations(lang); document.body.style.opacity = '1'; }, 150);
+        }
+
+        /* ── Destination Data (12 entries) ── */
+        const destinations = [
+            { id: 1, name: 'Bali', country: 'Indonesia', flag: '🇮🇩', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80', weather: 'Sunny', temp: '32°C', budget: 65000, interests: ['Beach', 'Culture'], seasons: ['Summer', 'Spring'], rating: 4.9, reviews: 2840, popularity: 98 },
+            { id: 2, name: 'Paris', country: 'France', flag: '🇫🇷', img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80', weather: 'Mild', temp: '18°C', budget: 120000, interests: ['City', 'Culture'], seasons: ['Spring', 'Summer'], rating: 4.8, reviews: 5120, popularity: 95 },
+            { id: 3, name: 'Tokyo', country: 'Japan', flag: '🇯🇵', img: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80', weather: 'Mild', temp: '22°C', budget: 95000, interests: ['City', 'Culture', 'Adventure'], seasons: ['Spring', 'Winter'], rating: 4.9, reviews: 3900, popularity: 97 },
+            { id: 4, name: 'Maldives', country: 'Maldives', flag: '🇲🇻', img: 'https://images.unsplash.com/photo-1473685272745-a01f51e3c905?w=800&q=80', weather: 'Sunny', temp: '30°C', budget: 180000, interests: ['Beach', 'Adventure'], seasons: ['Summer', 'Spring'], rating: 5.0, reviews: 1800, popularity: 92 },
+            { id: 5, name: 'Santorini', country: 'Greece', flag: '🇬🇷', img: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80', weather: 'Sunny', temp: '27°C', budget: 110000, interests: ['Beach', 'Culture', 'City'], seasons: ['Summer'], rating: 4.7, reviews: 2200, popularity: 90 },
+            { id: 6, name: 'Kerala', country: 'India', flag: '🇮🇳', img: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80', weather: 'Rainy', temp: '28°C', budget: 32000, interests: ['Wildlife', 'Culture', 'Beach'], seasons: ['Monsoon', 'Winter'], rating: 4.8, reviews: 3100, popularity: 88 },
+            { id: 7, name: 'New York', country: 'USA', flag: '🇺🇸', img: 'https://images.unsplash.com/photo-1490644658840-3f2e3f8c5625?w=800&q=80', weather: 'Cold', temp: '8°C', budget: 150000, interests: ['City', 'Culture'], seasons: ['Winter', 'Spring'], rating: 4.6, reviews: 6400, popularity: 94 },
+            { id: 8, name: 'Safari Kenya', 'country': 'Kenya', flag: '🇰🇪', img: 'https://images.unsplash.com/photo-1547970827-335371697cdd?w=800&q=80', weather: 'Sunny', temp: '30°C', budget: 200000, interests: ['Wildlife', 'Adventure'], seasons: ['Summer'], rating: 4.9, reviews: 1200, popularity: 85 },
+            { id: 9, name: 'Swiss Alps', country: 'Switzerland', flag: '🇨🇭', img: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80', weather: 'Cold', temp: '2°C', budget: 250000, interests: ['Mountain', 'Adventure'], seasons: ['Winter'], rating: 4.8, reviews: 1500, popularity: 87 },
+            { id: 10, name: 'Machu Picchu', 'country': 'Peru', flag: '🇵🇪', img: 'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80', weather: 'Mild', temp: '16°C', budget: 140000, interests: ['Mountain', 'Adventure', 'Culture'], seasons: ['Spring', 'Summer'], rating: 4.9, reviews: 2000, popularity: 89 },
+            { id: 11, name: 'Amsterdam', country: 'Netherlands', flag: '🇳🇱', img: 'https://images.unsplash.com/photo-1534351590666-13e3e96b5702?w=800&q=80', weather: 'Mild', temp: '14°C', budget: 100000, interests: ['City', 'Culture'], seasons: ['Spring', 'Summer'], rating: 4.6, reviews: 2800, popularity: 86 },
+            { id: 12, name: 'Rajasthan', country: 'India', flag: '🇮🇳', img: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&q=80', weather: 'Sunny', temp: '35°C', budget: 28000, interests: ['Culture', 'Adventure'], seasons: ['Winter'], rating: 4.7, reviews: 2600, popularity: 83 },
+        ];
+
+        /* ── Navbar scroll ── */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 80);
+        }, { passive: true });
+
+        /* ── Budget Slider ── */
+        const minSlider = document.getElementById('budget-min');
+        const maxSlider = document.getElementById('budget-max');
+        const rangeFill = document.getElementById('range-fill');
+        const budgetDisp = document.getElementById('budget-display');
+
+        function fmt(v) { return v >= 100 ? `₹${v / 100}L` : `₹${v}k`; }
+        function updateSlider() {
+            let lo = +minSlider.value, hi = +maxSlider.value;
+            if (lo > hi) { [lo, hi] = [hi, lo]; minSlider.value = lo; maxSlider.value = hi; }
+            const pct = 100 / (+minSlider.max - +minSlider.min);
+            rangeFill.style.left = (lo - +minSlider.min) * pct + '%';
+            rangeFill.style.width = (hi - lo) * pct + '%';
+            budgetDisp.textContent = `${fmt(lo)} – ${fmt(hi)}`;
+        }
+        minSlider.addEventListener('input', updateSlider);
+        maxSlider.addEventListener('input', updateSlider);
+        updateSlider();
+
+        /* ── Filter & Render ── */
+        function getFiltered() {
+            const q = document.getElementById('search-input').value.toLowerCase().trim();
+            const sort = document.getElementById('sort-select').value;
+            const minBudget = +minSlider.value * 1000;
+            const maxBudget = +maxSlider.value * 1000;
+            const weather = document.querySelector('input[name="weather"]:checked')?.value || '';
+            const interests = [...document.querySelectorAll('.filter-section input[type="checkbox"]:checked')]
+                .filter(el => ['Beach', 'Mountain', 'City', 'Culture', 'Adventure', 'Wildlife'].includes(el.value))
+                .map(el => el.value);
+            const seasons = [...document.querySelectorAll('.filter-section input[type="checkbox"]:checked')]
+                .filter(el => ['Summer', 'Winter', 'Monsoon', 'Spring'].includes(el.value))
+                .map(el => el.value);
+
+            let result = destinations.filter(d => {
+                if (q && !d.name.toLowerCase().includes(q) && !d.country.toLowerCase().includes(q)) return false;
+                if (d.budget < minBudget || d.budget > maxBudget) return false;
+                if (weather && d.weather !== weather) return false;
+                if (interests.length && !interests.some(i => d.interests.includes(i))) return false;
+                if (seasons.length && !seasons.some(s => d.seasons.includes(s))) return false;
+                return true;
+            });
+
+            if (sort === 'price-asc') result.sort((a, b) => a.budget - b.budget);
+            else if (sort === 'rating') result.sort((a, b) => b.rating - a.rating);
+            else result.sort((a, b) => b.popularity - a.popularity);
+
+            return result;
+        }
+
+        function starsHtml(r) {
+            return [1, 2, 3, 4, 5].map(i => `<span style="color:${i <= Math.round(r) ? 'var(--cyan)' : 'var(--grey)'}">★</span>`).join('');
+        }
+
+        function renderCards(list) {
+            const grid = document.getElementById('cards-grid');
+            const empty = document.getElementById('empty-state');
+            const t = strings[currentLang];
+
+            /* Remove old cards but keep empty-state node */
+            grid.querySelectorAll('.dest-explorer-card').forEach(c => c.remove());
+            document.getElementById('count-num').textContent = list.length;
+
+            if (!list.length) {
+                empty.classList.add('visible');
+                return;
+            }
+            empty.classList.remove('visible');
+
+            list.forEach((d, idx) => {
+                const avg = Math.round(d.budget / 1000);
+                const card = document.createElement('article');
+                card.className = 'dest-explorer-card';
+                card.style.animationDelay = `${idx * 0.04}s`;
+                card.innerHTML = `
+        <img class="card-img" src="${d.img}" alt="${d.name}" loading="lazy" />
+        <div class="card-body">
+          <div class="card-name">${d.name}</div>
+          <div class="card-country">${d.flag} ${d.country}</div>
+          <div class="card-meta">
+            <span class="weather-badge">${weatherIcon(d.weather)} ${d.temp}</span>
+            <span class="budget-pill">Avg ₹${avg}k</span>
+          </div>
+          <div class="tags">${d.interests.map(i => `<span class="interest-tag">${i}</span>`).join('')}</div>
+          <div class="star-row">
+            <span class="stars">${starsHtml(d.rating)}</span>
+            <span class="rating-count">${d.rating} (${d.reviews.toLocaleString()})</span>
+          </div>
+          <button class="plan-btn">${t['p2-plan'] || 'Plan Trip →'}</button>
+        </div>`;
+                grid.appendChild(card);
+                /* Trigger fade-in */
+                requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('hidden')));
+            });
+        }
+
+        function weatherIcon(w) {
+            return { Sunny: '☀️', Cold: '❄️', Rainy: '🌧️', Mild: '🌤️' }[w] || '🌍';
+        }
+
+        function applyFilters() { renderCards(getFiltered()); }
+
+        document.getElementById('apply-btn').addEventListener('click', applyFilters);
+        document.getElementById('search-input').addEventListener('input', applyFilters);
+        document.getElementById('sort-select').addEventListener('change', applyFilters);
+
+        /* Live filter on checkbox/radio change */
+        document.querySelectorAll('.filter-sidebar input').forEach(el => {
+            el.addEventListener('change', applyFilters);
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(c => c.checked = false);
+            document.querySelector('input[name="weather"][value=""]').checked = true;
+            minSlider.value = 10; maxSlider.value = 500;
+            updateSlider();
+            document.getElementById('search-input').value = '';
+            applyFilters();
+        });
+
+        /* Initial render */
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTranslations('en');
+            renderCards(getFiltered());
+        });
+    </script>
+</body>
+
+</html>

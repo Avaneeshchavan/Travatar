@@ -1,0 +1,410 @@
+/* ─── About Us Specific Styles ─────────────────────────────── */
+
+:root {
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.centered {
+    text-align: center;
+}
+
+.gradient-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ─── Hero Section ─────────────────────────────────────────── */
+.about-hero {
+    height: 60vh !important;
+    min-height: 400px !important;
+}
+
+.hero-title {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.hero-mission {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 1.1rem;
+    color: var(--grey);
+    max-width: 600px;
+    margin: 0 auto 32px;
+}
+
+.stat-chips {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.stat-pill {
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--cyan);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.2);
+}
+
+/* ─── Our Story (Timeline) ─────────────────────────────────── */
+#story {
+    padding: 100px 0;
+    background: var(--bg);
+}
+
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 60px auto 0;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: var(--cyan);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition);
+}
+
+.timeline-item.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item.left {
+    left: 0;
+}
+
+.timeline-item.right {
+    left: 50%;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -8px;
+    background: var(--bg);
+    border: 3px solid var(--cyan);
+    top: 25px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item.right::after {
+    left: -8px;
+}
+
+.timeline-content {
+    padding: 30px;
+    background: rgba(37, 45, 61, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-card);
+    border-left: 3px solid var(--cyan);
+    box-shadow: var(--card-shadow);
+}
+
+.timeline-content .year {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.timeline-content h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.timeline-content p {
+    font-weight: 300;
+    color: var(--grey);
+    font-size: 0.95rem;
+}
+
+/* ─── Team Section ─────────────────────────────────────────── */
+#team {
+    padding: 100px 0;
+    background: var(--section);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.team-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(0, 210, 255, 0.1);
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--cyan);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: var(--grad);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    box-shadow: 0 8px 15px rgba(58, 123, 213, 0.4);
+}
+
+.team-details h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.team-details .role {
+    font-weight: 300;
+    color: var(--cyan);
+    margin-bottom: 12px;
+}
+
+.team-details .fun-fact {
+    font-size: 0.85rem;
+    color: var(--grey);
+    margin-bottom: 20px;
+}
+
+.social-link {
+    display: inline-flex;
+    padding: 8px;
+    background: rgba(78, 205, 196, 0.1);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    background: var(--mint);
+}
+
+.social-link:hover svg {
+    fill: var(--bg);
+}
+
+/* ─── Values Section (3D Flip) ─────────────────────────────── */
+#values {
+    padding: 100px 0;
+    background: var(--bg);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 200px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.flip-card-front {
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flip-card-front .emoji {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.flip-card-front h3 {
+    font-size: 1.2rem;
+    color: var(--white);
+}
+
+.flip-card-back {
+    background: var(--grad);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.flip-card-back p {
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ─── Partners Strip ────────────────────────────────────────── */
+#partners {
+    padding: 80px 0;
+    background: var(--section);
+}
+
+.partners-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.partner-badge {
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--cyan);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.partner-badge:hover {
+    background: rgba(0, 210, 255, 0.1);
+    transform: scale(1.05);
+}
+
+/* ─── CTA Banner ────────────────────────────────────────────── */
+#cta {
+    padding: 100px 0;
+    background: var(--bg);
+}
+
+.cta-banner {
+    padding: 60px;
+    background: var(--grad);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 210, 255, 0.3);
+}
+
+.cta-banner h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 30px;
+}
+
+.white-btn {
+    background: var(--white) !important;
+    color: var(--bg) !important;
+}
+
+.white-btn:hover {
+    background: var(--grad) !important;
+    color: var(--white) !important;
+}
+
+/* ─── Responsive ────────────────────────────────────────────── */
+@media (max-width: 992px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline::after {
+        left: 40px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 80px;
+        padding-right: 25px;
+    }
+
+    .timeline-item.right {
+        left: 0;
+    }
+
+    .timeline-item.left::after,
+    .timeline-item.right::after {
+        left: 32px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}

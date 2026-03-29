@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard — Travator</title>
+    <meta name="description"
+        content="Check weather conditions, forecasts, and best travel times for 20+ destinations on Travator." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="weather.css" />
+</head>
+
+<body>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation"></nav>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="weather-hero">
+        <div class="weather-hero-bg"></div>
+        <div class="weather-hero-ov"></div>
+        <div class="weather-hero-content">
+            <h1 data-i18n="w-hero-title">Weather Dashboard</h1>
+            <p data-i18n="w-hero-sub">Know before you go</p>
+        </div>
+    </section>
+
+    <!-- ░░ SEARCH BAR ░░ -->
+    <div class="weather-search-wrap">
+        <div class="weather-search" id="search-box">
+            <input type="text" id="city-input" data-i18n-placeholder="w-search-ph"
+                placeholder="Enter a city or destination..." autocomplete="off" />
+            <button class="weather-search-btn" id="check-btn" data-i18n="w-check">Check Weather</button>
+        </div>
+        <div class="autocomplete-drop" id="ac-drop"></div>
+    </div>
+
+    <!-- ░░ MAIN WEATHER CARD ░░ -->
+    <div class="weather-main-wrap" id="weather-main-wrap">
+        <div class="weather-main">
+            <div class="wm-top">
+                <div class="wm-left">
+                    <div class="wm-city" id="wm-city"></div>
+                    <div class="wm-country" id="wm-country"></div>
+                    <div class="wm-emoji" id="wm-emoji"></div>
+                    <div class="wm-temp" id="wm-temp"></div>
+                </div>
+                <div class="wm-right" id="wm-stats"></div>
+            </div>
+            <div class="wm-condition" id="wm-condition"></div>
+        </div>
+    </div>
+
+    <!-- ░░ 7-DAY FORECAST ░░ -->
+    <div class="forecast-section" id="forecast-section">
+        <h3 class="forecast-title" data-i18n="w-forecast">7-Day Forecast</h3>
+        <div class="forecast-strip" id="forecast-strip"></div>
+    </div>
+
+    <!-- ░░ BEST TIME HEATMAP ░░ -->
+    <div class="heatmap-section" id="heatmap-section">
+        <h3 class="heatmap-title" data-i18n="w-best-time">Best Time to Visit</h3>
+        <div class="heatmap-row" id="heatmap-row"></div>
+    </div>
+
+    <!-- ░░ CLIMATE & PACKING ░░ -->
+    <div class="climate-section" id="climate-section">
+        <h3 class="climate-title" data-i18n="w-climate">Climate</h3>
+        <div class="climate-badges" id="climate-badges"></div>
+        <h3 class="packing-title" data-i18n="w-packing">Pack These</h3>
+        <div class="packing-chips" id="packing-chips"></div>
+    </div>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer id="footer" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" aria-label="Travator Home">
+                    <img src="Travatar Logo.png" alt="Travator" class="logo-img" />
+                </a>
+                <p data-i18n="footer-desc">Your trusted companion for extraordinary travel experiences. We make every
+                    journey a story worth telling.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Twitter / X">🐦</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+                    <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-company-title">Company</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fc-about">About Us</a></li>
+                    <li><a href="#" data-i18n="fc-team">Our Team</a></li>
+                    <li><a href="#" data-i18n="fc-careers">Careers</a></li>
+                    <li><a href="#" data-i18n="fc-press">Press</a></li>
+                    <li><a href="#" data-i18n="fc-partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-services-title">Services</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fs-holiday">Holiday Packages</a></li>
+                    <li><a href="#" data-i18n="fs-hotel">Hotel Booking</a></li>
+                    <li><a href="#" data-i18n="fs-flight">Flight Booking</a></li>
+                    <li><a href="#" data-i18n="fs-visa">Visa Assistance</a></li>
+                    <li><a href="#" data-i18n="fs-insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4 data-i18n="footer-newsletter-title">Stay in the Loop</h4>
+                <p data-i18n="footer-newsletter-desc">Get exclusive deals, travel tips, and destination inspiration
+                    delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email"
+                        aria-label="Newsletter email" />
+                    <button type="submit" class="newsletter-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span data-i18n="newsletter-btn-text">Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <a href="index.html">Travator</a>. All rights reserved. Made with ❤️ for explorers.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script src="weather-data.js"></script>
+    <script src="weather-app.js"></script>
+</body>
+
+</html>

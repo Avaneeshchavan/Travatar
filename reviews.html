@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Traveler Reviews — Travator</title>
+    <meta name="description" content="Read real traveler reviews and share your own experience with Travator." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="reviews.css" />
+</head>
+
+<body>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav id="navbar" role="navigation" aria-label="Main navigation"></nav>
+
+    <!-- ░░ HERO ░░ -->
+    <section class="rv-hero">
+        <div class="rv-hero-bg"></div>
+        <div class="rv-hero-ov"></div>
+        <div class="rv-hero-content">
+            <h1 data-i18n="rv-title">Traveler Reviews</h1>
+            <p data-i18n="rv-sub">Real experiences, honest stories</p>
+        </div>
+    </section>
+
+    <!-- ░░ OVERALL RATING ░░ -->
+    <section class="rating-block-section">
+        <div class="rating-block">
+            <div class="rating-left">
+                <div class="rating-big">4.8</div>
+                <div class="rating-stars" aria-label="4.8 out of 5 stars">
+                    <svg width="160" height="28" viewBox="0 0 160 28">
+                        <defs>
+                            <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#00D2FF" />
+                                <stop offset="100%" stop-color="#3A7BD5" />
+                            </linearGradient>
+                        </defs>
+                        <g fill="url(#sg)">
+                            <path
+                                d="M14 2l3.09 6.26L24 9.27l-5 4.87 1.18 6.88L14 17.77l-6.18 3.25L9 14.14 4 9.27l6.91-1.01L14 2z" />
+                            <path transform="translate(32,0)"
+                                d="M14 2l3.09 6.26L24 9.27l-5 4.87 1.18 6.88L14 17.77l-6.18 3.25L9 14.14 4 9.27l6.91-1.01L14 2z" />
+                            <path transform="translate(64,0)"
+                                d="M14 2l3.09 6.26L24 9.27l-5 4.87 1.18 6.88L14 17.77l-6.18 3.25L9 14.14 4 9.27l6.91-1.01L14 2z" />
+                            <path transform="translate(96,0)"
+                                d="M14 2l3.09 6.26L24 9.27l-5 4.87 1.18 6.88L14 17.77l-6.18 3.25L9 14.14 4 9.27l6.91-1.01L14 2z" />
+                            <path transform="translate(128,0)"
+                                d="M14 2l3.09 6.26L24 9.27l-5 4.87 1.18 6.88L14 17.77l-6.18 3.25L9 14.14 4 9.27l6.91-1.01L14 2z" />
+                        </g>
+                    </svg>
+                </div>
+                <p class="rating-count" data-i18n="rv-based">Based on 2,431 reviews</p>
+            </div>
+            <div class="rating-bars">
+                <div class="bar-row"><span class="bar-label">5★</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" data-w="68"></div>
+                    </div><span class="bar-pct">68%</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">4★</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" data-w="21"></div>
+                    </div><span class="bar-pct">21%</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">3★</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" data-w="7"></div>
+                    </div><span class="bar-pct">7%</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">2★</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" data-w="3"></div>
+                    </div><span class="bar-pct">3%</span>
+                </div>
+                <div class="bar-row"><span class="bar-label">1★</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" data-w="1"></div>
+                    </div><span class="bar-pct">1%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ░░ FEATURED CAROUSEL ░░ -->
+    <section class="featured-section">
+        <div class="carousel-wrap">
+            <div class="carousel-track" id="carousel-track"></div>
+            <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+    </section>
+
+    <!-- ░░ FILTER BAR ░░ -->
+    <section class="filter-section">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <button class="filter-pill active" data-rating="all" onclick="setRatingFilter(this,'all')"
+                    data-i18n="rv-all">All</button>
+                <button class="filter-pill" data-rating="5" onclick="setRatingFilter(this,5)">★★★★★</button>
+                <button class="filter-pill" data-rating="4" onclick="setRatingFilter(this,4)">★★★★</button>
+                <button class="filter-pill" data-rating="3" onclick="setRatingFilter(this,3)">★★★</button>
+            </div>
+            <select class="filter-select" id="dest-filter" onchange="applyFilters()" aria-label="Filter by destination">
+                <option value="all" data-i18n="rv-all-dest">All Destinations</option>
+                <option value="Bali">Bali</option>
+                <option value="Japan">Japan</option>
+                <option value="Paris">Paris</option>
+                <option value="Maldives">Maldives</option>
+                <option value="Santorini">Santorini</option>
+                <option value="New York">New York</option>
+                <option value="Dubai">Dubai</option>
+                <option value="Peru">Peru</option>
+            </select>
+            <select class="filter-select" id="sort-filter" onchange="applyFilters()" aria-label="Sort reviews">
+                <option value="newest" data-i18n="rv-sort-newest">Newest</option>
+                <option value="highest" data-i18n="rv-sort-highest">Highest Rated</option>
+                <option value="helpful" data-i18n="rv-sort-helpful">Most Helpful</option>
+            </select>
+            <div class="search-wrap">
+                <input type="text" id="review-search" class="filter-input" placeholder="Search reviews…"
+                    oninput="applyFilters()" aria-label="Search reviews" />
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ░░ REVIEWS GRID ░░ -->
+    <section class="reviews-section">
+        <div class="reviews-grid" id="reviews-grid"></div>
+        <p class="no-results" id="no-results" style="display:none" data-i18n="rv-no-results">No reviews match your
+            filter.</p>
+    </section>
+
+    <!-- ░░ WRITE A REVIEW BUTTON ░░ -->
+    <button class="write-btn" id="write-btn" onclick="openModal()" aria-label="Write a review">
+        <span>✏️</span> <span data-i18n="rv-write">Write a Review</span>
+    </button>
+
+    <!-- ░░ MODAL ░░ -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal(null)" aria-label="Close">✕</button>
+            <h2 class="modal-title" data-i18n="rv-modal-title">Share Your Experience</h2>
+
+            <div class="modal-field">
+                <label data-i18n="rv-your-name">Your Name</label>
+                <input type="text" id="m-name" class="modal-input" placeholder="John Doe" />
+            </div>
+            <div class="modal-field">
+                <label data-i18n="rv-destination">Destination</label>
+                <select id="m-dest" class="modal-input">
+                    <option value="">— Select —</option>
+                    <option value="Bali">Bali</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Paris">Paris</option>
+                    <option value="Maldives">Maldives</option>
+                    <option value="Santorini">Santorini</option>
+                    <option value="New York">New York</option>
+                    <option value="Dubai">Dubai</option>
+                    <option value="Peru">Peru</option>
+                </select>
+            </div>
+            <div class="modal-field">
+                <label data-i18n="rv-rating">Your Rating</label>
+                <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Star rating">
+                    <span class="sp-star" data-v="1">★</span>
+                    <span class="sp-star" data-v="2">★</span>
+                    <span class="sp-star" data-v="3">★</span>
+                    <span class="sp-star" data-v="4">★</span>
+                    <span class="sp-star" data-v="5">★</span>
+                </div>
+            </div>
+            <div class="modal-field">
+                <label><span data-i18n="rv-your-review">Your Review</span> <span class="char-count" id="char-count">0 /
+                        500</span></label>
+                <textarea id="m-review" class="modal-input modal-textarea"
+                    placeholder="Share your experience (min 50 characters)…" oninput="updateCharCount()"></textarea>
+            </div>
+            <div class="upload-zone" id="upload-zone">
+                <div class="upload-icon">📷</div>
+                <p data-i18n="rv-upload">Drag & drop photos here or click to browse</p>
+                <span class="upload-note" data-i18n="rv-upload-note">JPG, PNG — visual only</span>
+            </div>
+            <button class="modal-submit" onclick="submitReview()" data-i18n="rv-submit">Submit Review</button>
+        </div>
+    </div>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer id="footer" role="contentinfo">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo"><img src="Travatar Logo.png" alt="Travator"
+                        class="logo-img" /></a>
+                <p data-i18n="footer-desc">Your trusted companion for extraordinary travel experiences. We make every
+                    journey a story worth telling.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+                    <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-company-title">Company</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fc-about">About Us</a></li>
+                    <li><a href="#" data-i18n="fc-team">Our Team</a></li>
+                    <li><a href="#" data-i18n="fc-careers">Careers</a></li>
+                    <li><a href="#" data-i18n="fc-press">Press</a></li>
+                    <li><a href="#" data-i18n="fc-partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-services-title">Services</h4>
+                <ul>
+                    <li><a href="#" data-i18n="fs-holiday">Holiday Packages</a></li>
+                    <li><a href="#" data-i18n="fs-hotel">Hotel Booking</a></li>
+                    <li><a href="#" data-i18n="fs-flight">Flight Booking</a></li>
+                    <li><a href="#" data-i18n="fs-visa">Visa Assistance</a></li>
+                    <li><a href="#" data-i18n="fs-insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4 data-i18n="footer-newsletter-title">Stay in the Loop</h4>
+                <p data-i18n="footer-newsletter-desc">Get exclusive deals, travel tips, and destination inspiration
+                    delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email"
+                        aria-label="Newsletter email" />
+                    <button type="submit" class="newsletter-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span data-i18n="newsletter-btn-text">Subscribe</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <a href="index.html">Travator</a>. All rights reserved. Made with ❤️ for explorers.</p>
+            <ul class="footer-bottom-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="navbar.js"></script>
+    <script src="reviews.js"></script>
+</body>
+
+</html>
